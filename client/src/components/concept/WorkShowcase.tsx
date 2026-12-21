@@ -10,6 +10,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import type { Project } from "@/data/siteContent";
 import { clamp, damp, supportsViewTransitions, useDesktop, useFinePointer, useReducedMotion, waitFor } from "./fx";
+import { SelectionFrame } from "./SelectionFrame";
 
 /*
  * Realizacje.
@@ -259,8 +260,22 @@ export function WorkShowcase({ projects, labels, portfolioPath, getProjectPath }
                 onFocus={onCardFocus}
               >
                 <div className="c-card__media">
-                  <img className="c-card__img" src={project.image} alt="" loading={index < 3 ? "eager" : "lazy"} />
+                  <img
+                    className="c-card__img"
+                    src={project.image}
+                    alt=""
+                    loading={index < 3 ? "eager" : "lazy"}
+                    onLoad={(event) => {
+                      /* wymiary pliku w etykiecie ramki zaznaczenia, jak w programie do projektowania */
+                      const image = event.currentTarget;
+                      image
+                        .closest(".c-card")
+                        ?.querySelector(".c-select")
+                        ?.setAttribute("data-label", `${image.naturalWidth} × ${image.naturalHeight} px`);
+                    }}
+                  />
                 </div>
+                <SelectionFrame />
                 <div className="c-card__glare" aria-hidden="true" />
                 <div className="c-card__body">
                   <div className="c-label">

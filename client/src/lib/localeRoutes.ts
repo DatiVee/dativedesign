@@ -9,7 +9,6 @@ export type StaticRouteKey =
   | "reviews"
   | "faq"
   | "blog"
-  | "concept"
   | "privacy"
   | "order"
   | "cart"
@@ -25,8 +24,6 @@ const staticRoutes: Record<StaticRouteKey, Record<Locale, string>> = {
   reviews: { pl: "/opinie", en: "/en/reviews" },
   faq: { pl: "/faq", en: "/en/faq" },
   blog: { pl: "/blog", en: "/en/blog" },
-  /* Koncept nowej strony głównej (podgląd, noindex) – nie ma go w nawigacji. */
-  concept: { pl: "/koncept", en: "/en/concept" },
   privacy: { pl: "/polityka-prywatnosci", en: "/en/privacy-policy" },
   order: { pl: "/zamow-projekt", en: "/en/order" },
   cart: { pl: "/koszyk", en: "/en/cart" },

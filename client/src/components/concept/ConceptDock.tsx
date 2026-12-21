@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowUp, Search } from "lucide-react";
+import { ArrowUp, Phone, Search } from "lucide-react";
 import { isMacLike, prefersReducedMotion, scrollToSection } from "./fx";
 
 /*
@@ -7,12 +7,14 @@ import { isMacLike, prefersReducedMotion, scrollToSection } from "./fx";
  * - pierścień postępu całej strony w czystym CSS (animation-timeline: scroll(root)) = przycisk "na górę"
  * - linki sekcji z przesuwającym się wskaźnikiem aktywnej sekcji (IntersectionObserver)
  * - na telefonie zamiast linków: nazwa bieżącej sekcji, podmieniana z animacją
- * - przycisk palety poleceń (⌘K / Ctrl K) i CTA do kontaktu
+ * - przycisk palety poleceń (⌘K / Ctrl K; na ekranie dotykowym ukryty), telefon i CTA do formularza
  * - chowa się przy formularzu kontaktowym, żeby nie zasłaniać pól
  */
 
+const PHONE_HREF = "tel:+48796106675";
+
 type Section = { id: string; label: string };
-type Labels = { nav: string; top: string; palette: string; cta: string };
+type Labels = { nav: string; top: string; palette: string; call: string; cta: string };
 
 type Props = {
   sections: Section[];
@@ -140,6 +142,10 @@ export function ConceptDock({ sections, labels, onOpenPalette }: Props) {
         <Search size={14} aria-hidden="true" />
         <kbd>{shortcut}</kbd>
       </button>
+
+      <a href={PHONE_HREF} className="c-dock__call" aria-label={labels.call}>
+        <Phone size={15} aria-hidden="true" />
+      </a>
 
       <a
         href="#kontakt"

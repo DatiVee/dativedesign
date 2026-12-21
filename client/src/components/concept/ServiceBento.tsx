@@ -20,6 +20,7 @@ import {
 import { Link } from "wouter";
 import type { Project, Service } from "@/data/siteContent";
 import { prefersReducedMotion, scrollToSection } from "./fx";
+import { SelectionFrame } from "./SelectionFrame";
 
 /*
  * Zakres usług jako bento. Kafelek po kliknięciu "rozwija się" w pełny arkusz szczegółów:
@@ -45,6 +46,10 @@ type Labels = {
   accent: string;
   desc: string;
   more: string;
+  /** link do pełnej podstrony usługi w arkuszu szczegółów */
+  page: string;
+  /** nagłówek listy linków do wszystkich podstron usług pod kafelkami */
+  allPages: string;
   benefits: string;
   deliverables: string;
   related: string;
@@ -60,6 +65,9 @@ type Props = {
   projects: Project[];
   labels: Labels;
   getProjectPath: (slug: string) => string;
+  getServicePath: (slug: string) => string;
+  /** Wszystkie usługi z własną podstroną – zwykłe linki widoczne dla Google, nie tylko przyciski kafelków. */
+  servicePages: { slug: string; name: string }[];
 };
 
 const OPEN_CLIP = "inset(0px 0px 0px 0px round 28px)";
@@ -74,7 +82,7 @@ function clipFromTile(tile: HTMLElement, panel: HTMLElement) {
   return `inset(${top}px ${right}px ${bottom}px ${left}px round 22px)`;
 }
 
-export function ServiceBento({ services, projects, labels, getProjectPath }: Props) {
+export function ServiceBento({ services, projects, labels, getProjectPath, getServicePath, servicePages }: Props) {
   const [active, setActive] = useState<Service | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -205,6 +213,7 @@ export function ServiceBento({ services, projects, labels, getProjectPath }: Pro
                 <span className="c-tile__plus" aria-hidden="true">
                   <Plus size={16} />
                 </span>
+                <SelectionFrame />
                 <button
                   type="button"
                   className="c-tile__hit"
@@ -219,6 +228,21 @@ export function ServiceBento({ services, projects, labels, getProjectPath }: Pro
             );
           })}
         </div>
+
+        {servicePages.length ? (
+          <nav className="c-servicepages c-reveal" aria-label={labels.allPages}>
+            <span className="c-servicepages__label">{labels.allPages}</span>
+            <ul>
+              {servicePages.map((service) => (
+                <li key={service.slug}>
+                  <Link href={getServicePath(service.slug)} className="c-servicepages__link">
+                    {service.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
       </div>
 
       <dialog
@@ -314,6 +338,14 @@ export function ServiceBento({ services, projects, labels, getProjectPath }: Pro
                     {labels.call}
                   </a>
                 </div>
+                <Link
+                  href={getServicePath(active.slug)}
+                  className="c-link c-sheet-page"
+                  onClick={() => dialogRef.current?.close()}
+                >
+                  {labels.page}
+                  <ArrowRight size={14} />
+                </Link>
               </div>
             </div>
           </div>

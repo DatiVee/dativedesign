@@ -4,7 +4,7 @@ import { CartProvider } from "@/contexts/CartContext";
 import { LocaleProvider } from "@/contexts/LocaleContext";
 import { OrderFlowProvider } from "@/contexts/OrderFlowContext";
 import { services } from "@/data/siteContent";
-import Home from "@/pages/Home";
+import HomeConcept from "@/pages/HomeConcept";
 import { SHOP_ENABLED } from "@/siteConfig";
 import { Redirect, Route, Switch, useLocation } from "wouter";
 
@@ -16,8 +16,6 @@ const OrderBriefPage = lazy(() => import("@/pages/OrderBrief"));
 const CartPage = lazy(() => import("@/pages/Cart"));
 const CheckoutPage = lazy(() => import("@/pages/Checkout"));
 const FAQPage = lazy(() => import("@/pages/FAQPage"));
-// Koncept 2026 strony głównej – ukryta trasa podglądowa (noindex), nie zastępuje "/".
-const HomeConcept = lazy(() => import("@/pages/HomeConcept"));
 const PrivacyPolicy = lazy(() => import("@/pages/PrivacyPolicy"));
 // Strona usługi bez cen i koszyka – w trybie wizytówki zastępuje ServiceDetail (strona docelowa reklam).
 const ServiceLanding = lazy(() => import("@/pages/ServiceLanding"));
@@ -68,8 +66,14 @@ function ScrollToTop() {
     // Link typu "/#kontakt" z podstrony: nie skaczemy na górę, tylko po wyrenderowaniu
     // nowej trasy przewijamy do sekcji o danym id.
     const timer = window.setTimeout(() => {
+      let id = hash.slice(1);
+      try {
+        id = decodeURIComponent(id);
+      } catch {
+        // An incomplete percent escape can still be a literal element ID.
+      }
       document
-        .getElementById(decodeURIComponent(hash.slice(1)))
+        .getElementById(id)
         ?.scrollIntoView({ behavior: "instant", block: "start" });
     }, 50);
 
@@ -89,10 +93,15 @@ function Router() {
       <ScrollToTop />
       <Suspense fallback={<RouteFallback />}>
         <Switch>
-          <Route path="/" component={Home} />
-          <Route path="/en" component={Home} />
-          <Route path="/koncept" component={HomeConcept} />
-          <Route path="/en/concept" component={HomeConcept} />
+          <Route path="/" component={HomeConcept} />
+          <Route path="/en" component={HomeConcept} />
+          {/* Dawny podgląd konceptu – teraz to strona główna. */}
+          <Route path="/koncept">
+            <Redirect to="/" replace />
+          </Route>
+          <Route path="/en/concept">
+            <Redirect to="/en" replace />
+          </Route>
           <Route path="/o-nas" component={About} />
           <Route path="/en/about" component={About} />
           <Route path="/portfolio" component={Portfolio} />

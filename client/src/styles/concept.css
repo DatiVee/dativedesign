@@ -68,7 +68,8 @@
     text-box-trim: trim-both;
     text-box-edge: cap alphabetic;
   }
-  .c-h--hero { font-size: clamp(3rem, 9.2vw, 9.4rem); }
+  /* trzy linie ("Logo, etykiety / i branding, / które widać.") mieszczą się w kolumnie obok znaku z cząsteczek */
+  .c-h--hero { font-size: clamp(3rem, 6.9vw, 6.4rem); }
   .c-h--section { font-size: clamp(2.2rem, 5.4vw, 4.4rem); letter-spacing: -0.03em; line-height: 1.02; }
   .c-h--sub { font-size: clamp(1.5rem, 3vw, 2.4rem); letter-spacing: -0.02em; line-height: 1.08; }
   @media (max-width: 767px) {
@@ -427,8 +428,16 @@
     inset: auto 0 0 0;
     display: grid;
     gap: 0.5rem;
-    padding: 1.4rem;
-    background: linear-gradient(to top, oklch(0.09 0.008 285 / 0.94), oklch(0.09 0.008 285 / 0.6) 55%, transparent);
+    padding: 4.5rem 1.4rem 1.4rem;
+    /* mocne tło pod tekstem: zdjęcia realizacji bywają jasne i pełne napisów */
+    background: linear-gradient(
+      to top,
+      oklch(0.09 0.008 285 / 0.97),
+      oklch(0.09 0.008 285 / 0.9) 50%,
+      oklch(0.09 0.008 285 / 0.55) 78%,
+      transparent
+    );
+    text-shadow: 0 1px 12px oklch(0.09 0.008 285 / 0.8);
   }
   .c-card__title { font-family: var(--c-sans); font-size: 1.35rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; text-transform: none; }
   .c-card__summary {
@@ -528,8 +537,11 @@
     padding-top: 2rem;
     border-top: 1px solid var(--c-line);
   }
+  /* nieparzysta liczba liczb: ostatnia zajmuje cały wiersz na wąskim ekranie */
+  .c-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
   @media (min-width: 1024px) {
-    .c-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .c-stat:last-child:nth-child(odd) { grid-column: auto; }
+    .c-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .c-stat + .c-stat { padding-left: 1.5rem; border-left: 1px solid var(--c-line); }
   }
   .c-num {
@@ -702,20 +714,72 @@
   .c-post:hover h3 { color: var(--gold); }
   .c-section .c-link { margin-top: 1.75rem; }
 
-  /* ---------- gigantyczny znak w stopce ---------- */
+  /* ---------- gigantyczny znak nad stopką: próbka kroju z liniami pomocniczymi ----------
+     Linia bazowa z metryk Montserrat (wznoszenie 0,968, zejście 0,251) przy line-height: 1 – 0,8585 em
+     od góry wiersza. Wersaliki (0,70 em) i wysokość x (0,557 em) zmierzone na wyrenderowanym napisie. */
   .c-wordmark {
+    container-type: inline-size;
     overflow: hidden;
-    text-align: center;
-    font-family: var(--c-sans);
-    font-weight: 900;
-    font-size: clamp(4rem, 21vw, 19rem);
-    line-height: 0.82;
-    letter-spacing: -0.055em;
-    color: color-mix(in oklab, white 5.5%, transparent);
-    white-space: nowrap;
+    padding-block: clamp(3rem, 8vw, 6rem) clamp(2.5rem, 5vw, 4.5rem);
     user-select: none;
     pointer-events: none;
-    margin-bottom: -0.2em;
+  }
+  .c-wordmark__art {
+    position: relative;
+    font-family: var(--c-sans);
+    font-weight: 900;
+    /* od szerokości treści: "DatiVe" ma 3,56 em, więc 24cqi = ok. 86% szerokości; reszta na podpisy linii */
+    font-size: 24cqi;
+    line-height: 1;
+    /* -0,02 em: przy ciaśniejszym kropka nad "i" wchodziła w ramię "V" */
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  /* Sam kontur liter. Zmienna wersja Montserrat ma zachodzące na siebie kontury (poprzeczka "t",
+     brzuszek "a", belka "e") – zwykły text-stroke pokazywał je jako linie w środku liter. Obrys rysowany
+     POD wypełnieniem w kolorze tła (paint-order) zostawia tylko zewnętrzną połowę, bez linii w środku. */
+  .c-wordmark__text {
+    display: block;
+    color: var(--background);
+    -webkit-text-stroke: 3px color-mix(in oklab, white 26%, transparent);
+    paint-order: stroke fill;
+  }
+  .c-wordmark__kern { margin-left: 0.05em; }
+  .c-wordmark__guide {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed color-mix(in oklab, var(--gold) 60%, transparent);
+    transform-origin: left center;
+  }
+  .c-wordmark__guide--cap { top: 0.1585em; }
+  .c-wordmark__guide--x { top: 0.3015em; }
+  .c-wordmark__guide--base { top: 0.8585em; }
+  .c-wordmark__guide::before {
+    content: attr(data-label);
+    position: absolute;
+    right: 0;
+    bottom: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--gold) 80%, transparent);
+  }
+  /* na wąskim ekranie podpisy nie mieszczą się obok napisu */
+  @container (max-width: 640px) {
+    .c-wordmark__guide::before { display: none; }
+  }
+  @supports (animation-timeline: view()) {
+    .c-wordmark__guide {
+      scale: 0 1;
+      animation: c-fill-x linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .c-wordmark__guide { scale: 1 1; }
   }
 
   /* ---------- animacje sterowane przewijaniem (progresywnie) ---------- */
@@ -756,3 +820,103 @@
     .c-statement__w--accent { color: var(--gold) !important; }
   }
 }
+
+
+header[data-agency] nav a {text-transform:none; letter-spacing:0; font-weight:550; color:#eee}
+header[data-agency] nav a:hover {color:var(--gold)}
+header[data-agency] .gold-button-shimmer,.c-root .gold-button-shimmer {
+ border-radius:99px;
+}
+header[data-agency] .gold-button-shimmer,.c-root .c-btn {text-transform:none;letter-spacing:0;font-size:15px;font-weight:650}
+.c-root .c-hero__inner {display:block;padding-block:clamp(50px,8vh,110px)}
+.c-root .c-hero__copy {gap:26px}
+.agency-label {display:flex;align-items:center;gap:14px;font:600 11px/1.5 var(--font-display,sans-serif);text-transform:uppercase;letter-spacing:.16em;color:#ddd;white-space:pre}
+.agency-label:before {content:"";width:33px;height:2px;background:var(--gold)}
+.agency-title {font-family:var(--font-display,sans-serif);font-size:clamp(60px,7.55vw,132px);font-weight:700;letter-spacing:-.068em;line-height:1;color:white}
+.c-root .c-hero__copy .c-lede {color:#ccc;line-height:1.55;font-size:clamp(16px,1.3vw,20px);max-width:29em}
+.agency-brands {background:#0d0d0d;border-block:1px solid #ffffff20;scroll-margin-top:80px}
+.agency-brands .container,.c-brands__grid {display:grid;align-items:center}
+.agency-brands .container {grid-template-columns:1fr 4fr}
+.c-brands__grid {grid-template-columns:1fr 1fr}
+.c-brands__link {display:grid;grid-template-columns:1fr auto;align-items:center;padding:34px 3vw;gap:5px;border-left:1px solid #ffffff22;transition:background .3s}
+.c-brands__link:hover,.c-brands__link:focus-visible {background:var(--c-gold-soft)}
+.c-brands__link h3 {font-size:clamp(20px,1.85vw,32px);font-weight:650;letter-spacing:-.045em}
+.c-brands__link svg {color:var(--gold);transform:rotate(-45deg)}
+.c-brands__link p {grid-column:1/-1;color:#bbb;font-size:14px}
+@media(max-width:900px){
+ .agency-brands .container {display:block;padding-block:20px}
+ .c-brands__link {border:0;padding:16px 0}
+ .agency-title {font-size:10vw}
+ .c-root .c-hero__copy .c-lede {max-width:65%}
+}
+@media(max-width:700px){
+ .agency-label {font-size:9px;letter-spacing:.11em}
+ .agency-title {font-size:12vw}
+ .c-root .c-hero__copy {gap:20px}
+ .c-root .c-hero__copy .c-lede {max-width:95%;font-size:15px}
+ .c-root .c-hero__inner {padding-block:46px 130px}
+ .c-root .c-hero__actions {gap:8px;flex-direction:row;flex-wrap:wrap}
+ .c-root .c-hero__actions .c-btn {width:auto;padding:13px 15px;font-size:13px}
+ .c-brands__grid {grid-template-columns:1fr}
+ .c-brands__link + .c-brands__link {border-top:1px solid #ffffff20}
+ .c-brands__link p {font-size:13px}
+ .c-hero--ribbon .c-glass-ribbon {height:70%;top:9%}
+ .c-root .c-hero--ribbon:before {background:linear-gradient(165deg,#080808 24%,#080808ed 41%,transparent 61%)}
+}
+.c-root .agency-title {text-transform:none;letter-spacing:-.055em;font-family:inherit;font-weight:750}
+.c-root #brands-title {font-size:11px;line-height:1.5}
+@media(min-width:701px){
+ .c-root .c-hero--ribbon:before {background:linear-gradient(90deg,#080808 0%,#080808f5 31%,#080808cb 46%,transparent 73%),linear-gradient(0deg,#080808aa,transparent 19%)}
+}
+.agency-block,.c-root #zakres,.c-root #kontakt {padding-block:clamp(64px,8vw,130px);scroll-margin-top:70px}
+.agency-heading,.agency-end {display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.agency-heading {margin:20px 0 42px}
+.agency-block h2,.c-root #zakres h2,.c-root .c-faqblog h2,.c-root #kontakt h2 {
+ font:700 clamp(38px,5.1vw,86px)/1.04 var(--c-sans);letter-spacing:-.06em;text-transform:none;overflow-wrap:anywhere}
+.agency-process b,.agency-work small {color:var(--gold)}
+.agency-work,.agency-process,.agency-quotes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 3vw}
+.agency-work a>div {overflow:hidden;background:#171717}
+.agency-work img {width:100%;aspect-ratio:1.42;object-fit:cover;transition:transform .6s}
+.agency-work a:hover img {transform:scale(1.045)}
+.agency-work small,.agency-process small,.agency-quotes small {display:block;margin:16px 0 6px;font-size:13px}
+.agency-work h3,.agency-process h3 {display:flex;justify-content:space-between;font:650 clamp(21px,2vw,36px)/1.2 var(--c-sans);letter-spacing:-.035em;text-transform:none}
+.agency-work svg {flex:none;transform:rotate(-45deg)}
+.c-root #zakres,.c-root #opinie {background:#121212}
+.c-root #zakres h2 span {display:inline;font:inherit}
+.c-root #zakres h2>.block+.block:before {content:" "}
+.c-root #zakres .c-bento {display:block}
+.c-root #zakres .c-tile {display:grid;grid-template-columns:100px 1fr;gap:24px;align-items:center;border:0;border-top:1px solid #ffffff30;border-radius:0;background:transparent;min-height:0;padding:24px 55px 24px 0}
+#zakres .c-tile__img {position:static;grid-column:1;grid-row:1;width:100px;height:76px;object-fit:cover;opacity:1;filter:none;scale:1}
+#zakres .c-tile__top,#zakres .c-tile__shade {display:none}
+#zakres .c-tile__name {font-size:clamp(19px,2vw,32px)}
+#zakres .c-tile__tag {max-width:none}
+#zakres .c-tile__plus {top:50%;right:4px;translate:0 -50%}
+.c-root #liczby {background:var(--gold);padding-block:48px}
+#liczby :is(.c-num,.c-num__suffix,.c-stat__label,.c-label,.c-label__n) {color:#100f0a}
+#liczby .c-stats {border-color:#0004}
+.agency-process h2 {margin:24px 0}
+.agency-process li {border-top:1px solid #fff3;display:flex;gap:24px;padding:24px 0}
+.agency-process p {margin-top:12px;color:#ddd}
+.agency-process small,.agency-quotes small {color:#aaa}
+.agency-quotes {grid-template-columns:repeat(3,minmax(0,1fr))}
+.agency-quotes figure {border-top:1px solid #fff3;padding-top:26px;display:flex;flex-direction:column}
+.agency-quotes blockquote {margin:24px 0 32px;font-size:clamp(17px,1.35vw,23px);line-height:1.55}
+.agency-quotes figcaption {margin-top:auto;font-weight:650}
+.agency-quotes small {margin-top:4px;font-weight:400}
+.c-root .c-faqblog .c-post {border:0;border-radius:0;border-bottom:1px solid #fff3;background:none;padding-inline:0}
+.c-root #kontakt {background:#151515;border-top:3px solid var(--gold)}
+.c-root #kontakt h2 {font-size:clamp(34px,4.2vw,70px)}
+#kontakt>.container>div:nth-child(2) {border:0;background:none;padding:0}
+#kontakt form label,#kontakt form p {color:#bbb}
+.agency-end {padding-block:42px}
+.agency-end a {color:var(--gold)}
+body:has(.agency-work) footer {background:#080808}
+@media(max-width:800px){
+ .agency-work,.agency-process,.agency-quotes {grid-template-columns:minmax(0,1fr);gap:30px}
+ .c-root #zakres .c-tile {grid-template-columns:1fr;padding-right:44px}
+ #zakres .c-tile__img {display:none}
+ .agency-end>* {max-width:100%}
+}
+#liczby .c-num__suffix {-webkit-text-fill-color:#100f0a}
+.c-root .c-faqblog h2 .c-accent {font:inherit}
+@media(max-width:800px){body:has(.agency-work) .c-dock {display:none}}

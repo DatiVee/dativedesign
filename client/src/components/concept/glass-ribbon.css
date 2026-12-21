@@ -1,0 +1,32 @@
+.c-hero--ribbon {
+  background: #080808;
+}
+
+.c-glass-ribbon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+  filter: drop-shadow(0 0 16px #fa5c284a);
+}
+
+.c-hero--ribbon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #080808 0%, #080808f5 30%, #080808a8 51%, transparent 79%),
+    linear-gradient(0deg, #080808 0%, transparent 25%);
+}
+
+@media (max-width: 700px) {
+  .c-hero--ribbon::before {
+    background: linear-gradient(90deg, #080808 8%, #080808eb 59%, #08080860),
+      linear-gradient(0deg, #080808, transparent 31%);
+  }
+}
+

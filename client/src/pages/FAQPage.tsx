@@ -1,21 +1,19 @@
-import { useMemo } from "react";
-import { Reveal } from "@/components/site/Reveal";
-import { SectionHeading } from "@/components/site/SectionHeading";
-import { SiteLayout } from "@/components/site/SiteLayout";
+import { useEffect, useMemo } from "react";
+import { ConceptPage, PageCta, PageHero } from "@/components/concept/ConceptPage";
 import { useLocale } from "@/contexts/LocaleContext";
 import { getFaqs } from "@/data/localizedSiteContent";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { isShopOnlyFaq } from "@/lib/faqVisibility";
+import { getStaticPageMeta } from "@/seo/pageMeta";
 import { SHOP_ENABLED } from "@/siteConfig";
+
+const JSON_LD_ID = "faq-jsonld";
 
 export default function FAQPage() {
   const { locale, getStaticPath } = useLocale();
   const allFaqs = getFaqs(locale);
-  const faqs = useMemo(
-    () => (SHOP_ENABLED ? allFaqs : allFaqs.filter((item) => !isShopOnlyFaq(item))),
-    [allFaqs]
-  );
-  const categoryLabels =
+  const faqs = useMemo(() => (SHOP_ENABLED ? allFaqs : allFaqs.filter((item) => !isShopOnlyFaq(item))), [allFaqs]);
+  const categoryLabels: Record<string, string> =
     locale === "en"
       ? {
           delivery: "Delivery & timeline",
@@ -32,68 +30,94 @@ export default function FAQPage() {
           proces: "Proces i brief",
         };
 
-  const groupedFaqs = useMemo(() => {
-    return faqs.reduce<Record<string, typeof faqs>>((acc, item) => {
-      if (!acc[item.category]) acc[item.category] = [];
-      acc[item.category].push(item);
-      return acc;
-    }, {});
-  }, [faqs]);
-
-  usePageMeta(
-    "FAQ | DatiVe Design",
-    SHOP_ENABLED
-      ? locale === "en"
-        ? "Frequently asked questions about working with DatiVe Design: delivery time, revisions, payments, rights, files and the post-purchase process."
-        : "Najczęstsze pytania o współpracę z DatiVe Design: czas realizacji, poprawki, płatności, prawa autorskie, pliki końcowe i proces po zakupie."
-      : locale === "en"
-        ? "Frequently asked questions about working with DatiVe Design: delivery time, revisions, rights, final files and how the collaboration works."
-        : "Najczęstsze pytania o współpracę z DatiVe Design: czas realizacji, poprawki, prawa autorskie, pliki końcowe i przebieg współpracy.",
-    { locale, path: getStaticPath("faq") }
+  const groupedFaqs = useMemo(
+    () =>
+      Object.entries(
+        faqs.reduce<Record<string, typeof faqs>>((acc, item) => {
+          (acc[item.category] ??= []).push(item);
+          return acc;
+        }, {}),
+      ),
+    [faqs],
   );
 
-  return (
-    <SiteLayout>
-      <section className="container py-20 sm:py-24">
-        <Reveal>
-          <SectionHeading
-            as="h1"
-            eyebrow="FAQ"
-            title={
-              SHOP_ENABLED
-                ? (locale === "en" ? "Questions before ordering a service" : "Pytania przed zamówieniem usługi")
-                : (locale === "en" ? "Frequently asked questions" : "Najczęstsze pytania")
-            }
-            description={
-              SHOP_ENABLED
-                ? (locale === "en"
-                  ? "Clear answers about the process, revisions, files, timelines and payments – everything before you decide."
-                  : "Jasne odpowiedzi o procesie, poprawkach, plikach, terminach i płatnościach – wszystko, zanim zdecydujesz.")
-                : (locale === "en"
-                  ? "Clear answers about the process, revisions, files, timelines and rights – everything you need before we start."
-                  : "Jasne odpowiedzi o procesie, poprawkach, plikach, terminach i prawach – wszystko, zanim zaczniemy współpracę.")
-            }
-          />
-        </Reveal>
+  const meta = getStaticPageMeta("faq", locale);
+  usePageMeta(meta.title, meta.description, { locale, path: getStaticPath("faq") });
 
-        <div className="mt-10 grid gap-8">
-          {Object.entries(groupedFaqs).map(([category, items], index) => (
-            <Reveal key={category} delay={(index % 3) * 70} as="section" className="rounded-sm border border-white/5 bg-card p-6 sm:p-8">
-              <div className="section-label mb-4">
-                {categoryLabels[category as keyof typeof categoryLabels] ?? category}
-              </div>
-              <div className="grid gap-5">
-                {items.map((faq) => (
-                  <article key={faq.id} className="rounded-sm border border-white/5 bg-background p-5">
-                    <h2 className="font-display text-xl font-black text-white">{faq.question}</h2>
-                    <p className="mt-3 text-sm leading-relaxed text-white/65">{faq.answer}</p>
-                  </article>
-                ))}
-              </div>
-            </Reveal>
-          ))}
+  /* Dane strukturalne FAQPage – pytania i odpowiedzi mogą pojawić się bezpośrednio w wynikach Google. */
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.id = JSON_LD_ID;
+    script.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      inLanguage: locale === "en" ? "en-US" : "pl-PL",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    });
+    document.getElementById(JSON_LD_ID)?.remove();
+    document.head.appendChild(script);
+    return () => script.remove();
+  }, [faqs, locale]);
+
+  const t =
+    locale === "en"
+      ? {
+          title: "Before",
+          accent: "we start.",
+          lede: "Clear answers about the process, revisions, files, timelines and rights – everything you need before we start working together.",
+          nav: "Topics",
+        }
+      : {
+          title: "Zanim",
+          accent: "zaczniemy.",
+          lede: "Jasne odpowiedzi o procesie, poprawkach, plikach, terminach i prawach – wszystko, czego potrzebujesz przed rozpoczęciem współpracy.",
+          nav: "Tematy",
+        };
+
+  return (
+    <ConceptPage>
+      <PageHero kicker="FAQ" title={t.title} accent={t.accent} lede={t.lede} />
+
+      <section className="c-section c-section--tight">
+        <div className="container c-faqpage">
+          <nav className="c-faqnav" aria-label={t.nav}>
+            <div className="c-label">{t.nav}</div>
+            <ul>
+              {groupedFaqs.map(([category, items]) => (
+                <li key={category}>
+                  <a href={`#faq-${category}`}>
+                    {categoryLabels[category] ?? category}
+                    <span>{String(items.length).padStart(2, "0")}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="c-faqpage__groups">
+            {groupedFaqs.map(([category, items]) => (
+              <section key={category} id={`faq-${category}`} className="c-faqgroup">
+                <h2 className="c-h c-h--sub">{categoryLabels[category] ?? category}</h2>
+                <div className="c-faq">
+                  {items.map((faq) => (
+                    <details key={faq.id} name={`faq-${category}`}>
+                      <summary>{faq.question}</summary>
+                      <p>{faq.answer}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
         </div>
       </section>
-    </SiteLayout>
+
+      <PageCta />
+    </ConceptPage>
   );
 }

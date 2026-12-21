@@ -4,9 +4,10 @@ import { toast } from "sonner";
 import { Link } from "wouter";
 import { useLocale } from "@/contexts/LocaleContext";
 import { track } from "@/lib/analytics";
+import { polishDeep } from "@/lib/typography";
 import { SectionHeading } from "./SectionHeading";
 
-export function ContactSection() {
+export function ContactSection({ agency = false }: { agency?: boolean }) {
   const { locale, getStaticPath } = useLocale();
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -19,43 +20,46 @@ export function ContactSection() {
       const message = (event as CustomEvent<{ message?: string }>).detail?.message;
       if (!message) return;
       setSent(false);
-      setFormData((current) => ({ ...current, message }));
+      setFormData((current) => {
+        if (current.message.includes(message.trim())) return current;
+        return { ...current, message: message + current.message };
+      });
     };
     window.addEventListener("dative:contact-prefill", onPrefill);
     return () => window.removeEventListener("dative:contact-prefill", onPrefill);
   }, []);
 
-  const copy =
+  const baseCopy = polishDeep(
     locale === "en"
       ? {
           eyebrow: "Contact",
           title: "Get in touch",
           description:
-            "Have an idea, a brief or just a quick question? Send a message and we will help you choose the right direction, package and next steps.",
+            "Have an idea, a brief or just a quick question? Send a message and I will help you choose the right direction, scope and next steps.",
           validation: "Fill in all fields.",
           success: "Message sent.",
           error: "The message could not be sent.",
           sentTitle: "Message sent",
-          sentDescription: "We will get back to you as soon as possible.",
+          sentDescription: "I will get back to you as soon as possible.",
           nameLabel: "Full name",
           namePlaceholder: "John Smith",
           emailLabel: "Email address",
           emailPlaceholder: "john@company.com",
           messageLabel: "Message",
-          messagePlaceholder: "Tell us what you need and what deadline you have.",
+          messagePlaceholder: "Tell me what you need and what deadline you have.",
           submit: "Send message",
           submitting: "Sending...",
         }
       : {
           eyebrow: "Kontakt",
-          title: "Napisz do nas",
+          title: "Napisz do mnie",
           description:
-            "Masz pomysł, brief albo tylko luźne pytanie? Napisz. Pomożemy dobrać kierunek, pakiet i kolejne kroki.",
+            "Masz pomysł, brief albo tylko luźne pytanie? Napisz. Pomogę dobrać kierunek, zakres i kolejne kroki.",
           validation: "Uzupełnij wszystkie pola.",
           success: "Wiadomość wysłana.",
           error: "Nie udało się wysłać wiadomości.",
           sentTitle: "Wiadomość wysłana",
-          sentDescription: "Odezwiemy się najszybciej, jak się da.",
+          sentDescription: "Odezwę się najszybciej, jak się da.",
           nameLabel: "Imię i nazwisko",
           namePlaceholder: "Jan Kowalski",
           emailLabel: "Adres e-mail",
@@ -64,11 +68,26 @@ export function ContactSection() {
           messagePlaceholder: "Napisz, czego potrzebujesz i jaki masz termin.",
           submit: "Wyślij wiadomość",
           submitting: "Wysyłanie...",
-        };
+        },
+  );
 
+  const copy = agency ? { ...baseCopy, ...(locale === "en" ? {
+    title: "Tell us about your project",
+    description: "What do you need and when? We reply within 24 hours on business days.",
+    sentDescription: "We’ll be in touch soon."
+  } : {
+    title: "Co zaprojektujemy dla Ciebie?",
+    description: "Opisz krótko projekt i podaj termin. Odpowiadamy w ciągu 24 godzin w dni robocze.",
+    sentDescription: "Wkrótce się odezwiemy."
+  }) } : baseCopy;
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
+    if (isSubmitting) return;
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+    if (!name || !email || !message) {
+      document.getElementById(!name ? "contact-name" : !email ? "contact-email" : "contact-message")?.focus();
       toast.error(copy.validation);
       return;
     }
@@ -82,14 +101,14 @@ export function ContactSection() {
           access_key: "447b562f-6ef2-4c83-bf42-36a6655fa08f",
           subject: "DatiVe Design contact form",
           from_name: "DatiVe Design",
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
+          name,
+          email,
+          message,
         }),
       });
 
       const result = await response.json();
-      if (!result.success) {
+      if (!response.ok || !result.success) {
         throw new Error("send failed");
       }
 
@@ -124,7 +143,7 @@ export function ContactSection() {
 
         <div className="rounded-sm border border-white/5 bg-card p-6 sm:p-8">
           {sent ? (
-            <div className="py-10 text-center">
+            <div role="status" className="py-10 text-center">
               <CheckCircle size={44} className="mx-auto mb-4 text-gold" />
               <h3 className="font-display text-2xl font-bold text-white">{copy.sentTitle}</h3>
               <p className="mt-3 text-sm text-white/60">{copy.sentDescription}</p>
@@ -136,7 +155,7 @@ export function ContactSection() {
                   {copy.nameLabel}
                 </label>
                 <input
-                  id="contact-name"
+                  id="contact-name" name="name" autoComplete="name" required readOnly={isSubmitting}
                   value={formData.name}
                   onChange={(event) => setFormData({ ...formData, name: event.target.value })}
                   className="h-12 w-full rounded-sm border border-white/10 bg-background px-4 text-white outline-none transition-colors placeholder:text-white/30 focus:border-gold/40"
@@ -148,7 +167,7 @@ export function ContactSection() {
                   {copy.emailLabel}
                 </label>
                 <input
-                  id="contact-email"
+                  id="contact-email" name="email" autoComplete="email" required readOnly={isSubmitting}
                   type="email"
                   value={formData.email}
                   onChange={(event) => setFormData({ ...formData, email: event.target.value })}
@@ -161,7 +180,7 @@ export function ContactSection() {
                   {copy.messageLabel}
                 </label>
                 <textarea
-                  id="contact-message"
+                  id="contact-message" name="message" required readOnly={isSubmitting}
                   value={formData.message}
                   onChange={(event) => setFormData({ ...formData, message: event.target.value })}
                   className="min-h-36 w-full rounded-sm border border-white/10 bg-background px-4 py-3 text-white outline-none transition-colors placeholder:text-white/30 focus:border-gold/40"
@@ -178,8 +197,8 @@ export function ContactSection() {
               </button>
               <p className="text-[11px] leading-relaxed text-white/40">
                 {locale === "en"
-                  ? "I use your data only to reply to this message. Details: "
-                  : "Dane z formularza wykorzystam tylko do odpowiedzi na wiadomość. Szczegóły: "}
+                  ? "We use your data only to reply to this message. Details: "
+                  : "Dane z formularza wykorzystamy tylko do odpowiedzi na wiadomość. Szczegóły: "}
                 <Link href={getStaticPath("privacy")} className="text-white/60 underline underline-offset-2 hover:text-gold">
                   {locale === "en" ? "privacy policy" : "polityka prywatności"}
                 </Link>

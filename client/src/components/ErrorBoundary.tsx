@@ -30,7 +30,7 @@ class ErrorBoundary extends Component<Props, State> {
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-white/60">
               Wystąpił nieoczekiwany błąd. Odśwież stronę - jeśli problem się powtarza,
-              napisz do nas: kontakt@dativedesign.com
+              napisz do mnie: kontakt@dativedesign.com
             </p>
             <button
               onClick={() => window.location.reload()}

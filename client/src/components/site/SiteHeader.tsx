@@ -1,4 +1,4 @@
-import { Mail, Menu, ShoppingBag, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, Menu, ShoppingBag, Sparkles, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useCart } from "@/contexts/CartContext";
@@ -17,8 +17,16 @@ export function SiteHeader() {
   useEffect(() => {
     if (!menuOpen) return;
 
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        document.querySelector<HTMLButtonElement>('button[aria-controls="mobile-menu"]')?.focus();
+      }
     };
 
     document.addEventListener("keydown", onKeyDown);
@@ -26,10 +34,13 @@ export function SiteHeader() {
     document.body.style.overflow = "hidden";
 
     return () => {
+      desktop.removeEventListener("change", closeOnDesktop);
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previousOverflow;
     };
   }, [menuOpen]);
+
+  useEffect(() => setMenuOpen(false), [location]);
 
   const allNavItems: { key: StaticRouteKey; label: string }[] =
     locale === "en"
@@ -54,11 +65,23 @@ export function SiteHeader() {
           { key: "order", label: "Zamów projekt" },
         ];
 
-  // Tryb wizytówki (SHOP_ENABLED = false): bez "Usługi" i "Zamów projekt" w nawigacji,
-  // zamiast tego na końcu zwykły link kotwicowy do sekcji kontaktu na stronie głównej.
-  const navItems = SHOP_ENABLED
-    ? allNavItems
-    : allNavItems.filter((item) => item.key !== "services" && item.key !== "order");
+  const agency = !SHOP_ENABLED;
+  const navItems = allNavItems.filter(({ key }) =>
+    SHOP_ENABLED || (key !== "order" && (key !== "home" || location !== getStaticPath("home"))),
+  );
+  const languageSwitch = (
+    <div className="dv-language" role="group" aria-label={locale === "en" ? "Language" : "Język"}>
+      {(["pl", "en"] as const).map(lang =>
+        locale === lang ? (
+          <span key={lang} aria-current="true">{lang.toUpperCase()}</span>
+        ) : (
+          <Link key={lang} href={switchPath} hrefLang={alternateLocale}
+            aria-label={locale === "en" ? "Switch to Polish" : "Przełącz na angielski"}
+            onClick={() => setMenuOpen(false)}>{lang.toUpperCase()}</Link>
+        )
+      )}
+    </div>
+  );
 
   const contactHref = `${getStaticPath("home")}#kontakt`;
   const contactLabel = locale === "en" ? "Contact" : "Kontakt";
@@ -79,18 +102,23 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/5 bg-background/85 backdrop-blur-xl">
+    <header data-agency={agency || undefined} className="sticky top-0 z-50 border-b border-white/5 bg-background/85 backdrop-blur-xl">
       <div className="container flex h-16 items-center justify-between gap-3 py-2 lg:h-18 lg:gap-4 lg:py-3">
         <Link href={getStaticPath("home")} className="flex min-w-0 items-center gap-3">
           <img src="/logo.png" alt="DatiVe Design" className="h-9 w-auto sm:h-10 lg:h-12" />
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex">
-          {navItems.map((item) => (
+        <nav aria-label={locale === "en" ? "Main menu" : "Menu główne"} className="hidden items-center gap-4 lg:flex xl:gap-6">
+          {navItems.map((item) => agency && item.key === "services" ? (
+            <a key={item.key} href={getStaticPath("home") + "#zakres"}
+              className="dv-services" aria-current={isActive(item.key) ? "location" : undefined}
+              onClick={() => setMenuOpen(false)}>{item.label}</a>
+          ) : (
             <Link
               key={item.key}
               href={getStaticPath(item.key)}
-              className={`font-display text-sm font-bold uppercase tracking-wide transition-colors ${
+              aria-current={isActive(item.key) ? "page" : undefined}
+              className={`whitespace-nowrap font-display text-sm font-bold uppercase tracking-wide transition-colors ${
                 item.key === "order"
                   ? isActive(item.key)
                     ? "rounded-full border border-gold bg-gold/14 px-4 py-2 text-gold"
@@ -103,25 +131,10 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          {SHOP_ENABLED ? null : (
-            <a
-              href={contactHref}
-              className="font-display text-sm font-bold uppercase tracking-wide text-white/65 transition-colors hover:text-gold"
-            >
-              {contactLabel}
-            </a>
-          )}
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <Link
-            href={switchPath}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-2 text-xs font-black uppercase tracking-wide text-white/70 transition-colors hover:border-gold/30 hover:text-gold"
-          >
-            {locale.toUpperCase()}
-            <span className="text-white/30">/</span>
-            {alternateLocale.toUpperCase()}
-          </Link>
+          {languageSwitch}
           {SHOP_ENABLED ? (
             <>
               <Link
@@ -147,10 +160,10 @@ export function SiteHeader() {
           ) : (
             <a
               href={contactHref}
-              className="gold-button-shimmer inline-flex items-center gap-2 rounded-sm px-5 py-3 text-sm font-black uppercase tracking-wider text-background"
+              className="gold-button-shimmer inline-flex items-center gap-2 whitespace-nowrap rounded-sm px-5 py-3 text-sm font-black uppercase tracking-wider text-background"
             >
-              <Mail size={15} />
               {locale === "en" ? "Get in touch" : "Napisz do nas"}
+              <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           )}
         </div>
@@ -178,10 +191,15 @@ export function SiteHeader() {
       {menuOpen ? (
         <div id="mobile-menu" className="border-t border-white/5 bg-card lg:hidden">
           <div className="container flex flex-col gap-3 py-4">
-            {navItems.map((item) => (
+            {navItems.map((item) => agency && item.key === "services" ? (
+            <a key={item.key} href={getStaticPath("home") + "#zakres"}
+              className="dv-services" aria-current={isActive(item.key) ? "location" : undefined}
+              onClick={() => setMenuOpen(false)}>{item.label}</a>
+          ) : (
               <Link
                 key={item.key}
                 href={getStaticPath(item.key)}
+              aria-current={isActive(item.key) ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
                 className={`font-display text-sm font-bold uppercase tracking-wide ${
                   item.key === "order"
@@ -216,13 +234,7 @@ export function SiteHeader() {
                   {locale === "en" ? `Cart (${count})` : `Koszyk (${count})`}
                 </Link>
               ) : null}
-              <Link
-                href={switchPath}
-                onClick={() => setMenuOpen(false)}
-                className="text-xs font-black uppercase tracking-wide text-gold"
-              >
-                {locale.toUpperCase()} / {alternateLocale.toUpperCase()}
-              </Link>
+              {languageSwitch}
             </div>
           </div>
         </div>

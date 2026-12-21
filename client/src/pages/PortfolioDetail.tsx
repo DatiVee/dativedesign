@@ -10,6 +10,7 @@ import {
   getServices,
 } from "@/data/localizedSiteContent";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { getProjectPageMeta } from "@/seo/pageMeta";
 import { SHOP_ENABLED } from "@/siteConfig";
 
 export default function PortfolioDetail() {
@@ -21,18 +22,21 @@ export default function PortfolioDetail() {
   const projects = getProjects(locale);
   const services = getServices(locale);
 
-  usePageMeta(
-    project
-      ? `${project.title} | Portfolio DatiVe Design`
-      : locale === "en"
-        ? "Project | DatiVe Design"
-        : "Projekt | DatiVe Design",
-    project?.summary ||
-      (locale === "en"
-        ? "DatiVe Design case study with project background, goal, final effect and real-world application."
-        : "Szczegóły realizacji DatiVe Design: opis projektu, cel, efekt końcowy i zastosowanie."),
-    { locale, path: slug ? `${getStaticPath("portfolio")}/${slug}` : getStaticPath("portfolio") }
-  );
+  const meta = project
+    ? getProjectPageMeta(project)
+    : {
+        title: locale === "en" ? "Project | DatiVe Design" : "Projekt | DatiVe Design",
+        description:
+          locale === "en"
+            ? "DatiVe Design case study with project background, goal, final effect and real-world application."
+            : "Szczegóły realizacji DatiVe Design: opis projektu, cel, efekt końcowy i zastosowanie.",
+      };
+  usePageMeta(meta.title, meta.description, {
+    locale,
+    path: slug ? `${getStaticPath("portfolio")}/${slug}` : getStaticPath("portfolio"),
+    /* ukryta albo nieistniejąca realizacja nie trafia do wyszukiwarki */
+    robots: project ? "index, follow" : "noindex, follow",
+  });
 
   if (!project) {
     return (

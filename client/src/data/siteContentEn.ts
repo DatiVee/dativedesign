@@ -3,7 +3,6 @@
 export const companyStatsEn = [
   { value: "300+", label: "clients served" },
   { value: "100%", label: "recommendation rate" },
-  { value: "20", label: "services available" },
   { value: "24h", label: "response time" },
 ] as const;
 
@@ -1097,9 +1096,10 @@ export const servicesEn: Service[] = [
   },
 ];
 
-export const projectsEn: Project[] = [
+const projectEntriesEn: Project[] = [
   {
     slug: "free-premium-beer",
+    draft: true,
     title: "A new label with a premium feel",
     category: "Packaging",
     client: "Free Premium Beer",
@@ -1125,11 +1125,12 @@ export const projectsEn: Project[] = [
     outcome:
       "The brand gained a clear and aesthetic visual language for both sales and brand presentation.",
     application: "Business cards, gift cards, promotional materials.",
-    image: "/portfolio1.jpg",
+    image: "/portfolio3.jpg",
     tags: ["branding", "print", "premium"],
   },
   {
     slug: "royal-customs",
+    draft: true,
     title: "Business cards for a premium brand",
     category: "Business Cards",
     client: "Royal Customs",
@@ -1190,6 +1191,7 @@ export const projectsEn: Project[] = [
   },
   {
     slug: "studio-aurora",
+    draft: true,
     title: "Brand identity for a beauty studio",
     category: "Branding",
     client: "Studio Aurora",
@@ -1205,6 +1207,7 @@ export const projectsEn: Project[] = [
   },
   {
     slug: "mondo-pasta",
+    draft: true,
     title: "Menu and restaurant print system",
     category: "Flyers",
     client: "Mondo Pasta",
@@ -1220,6 +1223,7 @@ export const projectsEn: Project[] = [
   },
   {
     slug: "nord-craft",
+    draft: true,
     title: "A label system for a product line",
     category: "Packaging",
     client: "Nord Craft",
@@ -1235,6 +1239,7 @@ export const projectsEn: Project[] = [
   },
   {
     slug: "blackline-auto",
+    draft: true,
     title: "Campaign key visual",
     category: "Banners",
     client: "Blackline Auto",
@@ -1250,6 +1255,7 @@ export const projectsEn: Project[] = [
   },
   {
     slug: "atelier-form",
+    draft: true,
     title: "Logo and launch materials",
     category: "Logo",
     client: "Atelier Form",
@@ -1265,6 +1271,7 @@ export const projectsEn: Project[] = [
   },
   {
     slug: "vero-casa",
+    draft: true,
     title: "Premium collection catalogue",
     category: "Flyers",
     client: "Vero Casa",
@@ -1280,6 +1287,9 @@ export const projectsEn: Project[] = [
   },
 ];
 
+/** Na stronie są tylko realizacje z prawdziwymi zdjęciami – wpisy z `draft: true` są ukryte. */
+export const projectsEn = projectEntriesEn.filter((project) => !project.draft);
+
 export const testimonialsEn: Testimonial[] = [
   {
     id: "ewelina",
@@ -1292,7 +1302,7 @@ export const testimonialsEn: Testimonial[] = [
   },
   {
     id: "fpb",
-    name: "Free Premium Beer client",
+    name: "Free Premium Beer",
     company: "Free Premium Beer",
     service: "Label Design",
     rating: 5,
@@ -1310,7 +1320,7 @@ export const testimonialsEn: Testimonial[] = [
   },
   {
     id: "royal",
-    name: "Royal Customs client",
+    name: "Royal Customs",
     company: "Royal Customs",
     service: "Business Cards",
     rating: 5,

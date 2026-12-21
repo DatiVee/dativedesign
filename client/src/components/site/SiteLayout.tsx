@@ -1,3 +1,4 @@
+import "../../styles/agency.css";
 import type { ReactNode } from "react";
 import { ShoppingBag, Sparkles } from "lucide-react";
 import { Link } from "wouter";
@@ -6,6 +7,7 @@ import { useLocale } from "@/contexts/LocaleContext";
 import { SHOP_ENABLED } from "@/siteConfig";
 import { CookieConsent } from "./CookieConsent";
 import { SiteFooter } from "./SiteFooter";
+import { HolidayHours } from "./HolidayHours";
 import { SiteHeader } from "./SiteHeader";
 
 export function SiteLayout({ children }: { children: ReactNode }) {
@@ -22,9 +24,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       >
         {locale === "en" ? "Skip to content" : "Przejdź do treści"}
       </a>
+      <HolidayHours />
       <SiteHeader />
       {/* Padding pod dolny pasek mobilny tylko wtedy, gdy pasek istnieje (sklep włączony). */}
-      <main id="main" className={SHOP_ENABLED ? "has-mobile-bar" : undefined}>{children}</main>
+      <main id="main" className={SHOP_ENABLED ? "has-mobile-bar" : "agency-site"}>{children}</main>
       {/* Dolny sticky pasek mobilny (Koszyk / Zamów) – tylko gdy sklep jest włączony. */}
       {SHOP_ENABLED ? (
         <div className="fixed inset-x-2 bottom-2 z-50 lg:hidden">
@@ -51,3 +54,4 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     </div>
   );
 }
+

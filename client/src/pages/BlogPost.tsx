@@ -6,6 +6,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { useLocale } from "@/contexts/LocaleContext";
 import { getBlogPostBySlugLocalized, getBlogPosts } from "@/data/localizedSiteContent";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { getBlogPostPageMeta } from "@/seo/pageMeta";
 import { SHOP_ENABLED } from "@/siteConfig";
 
 export default function BlogPostPage() {
@@ -21,18 +22,20 @@ export default function BlogPostPage() {
     year: "numeric",
   });
 
-  usePageMeta(
-    post
-      ? `${post.title} | Blog DatiVe Design`
-      : locale === "en"
-        ? "Blog post | DatiVe Design"
-        : "Wpis blogowy | DatiVe Design",
-    post?.excerpt ||
-      (locale === "en"
-        ? "A DatiVe Design article about branding, design and visual identity."
-        : "Artykuł DatiVe Design o brandingu, projektowaniu i identyfikacji wizualnej."),
-    { locale, path: slug ? `${getStaticPath("blog")}/${slug}` : getStaticPath("blog") }
-  );
+  const meta = post
+    ? getBlogPostPageMeta(post)
+    : {
+        title: locale === "en" ? "Blog post | DatiVe Design" : "Wpis blogowy | DatiVe Design",
+        description:
+          locale === "en"
+            ? "A DatiVe Design article about branding, design and visual identity."
+            : "Artykuł DatiVe Design o brandingu, projektowaniu i identyfikacji wizualnej.",
+      };
+  usePageMeta(meta.title, meta.description, {
+    locale,
+    path: slug ? `${getStaticPath("blog")}/${slug}` : getStaticPath("blog"),
+    robots: post ? "index, follow" : "noindex, follow",
+  });
 
   if (!post) {
     return (
@@ -58,8 +61,7 @@ export default function BlogPostPage() {
   }
 
   const relatedPosts = blogPosts.filter((item) => item.slug !== post.slug).slice(0, 2);
-  const asideCtaClass =
-    "gold-button-shimmer mt-6 inline-flex items-center justify-center gap-2 rounded-sm px-6 py-4 text-sm font-black uppercase tracking-wider text-background";
+
   const bottomCtaClass =
     "gold-button-shimmer inline-flex items-center justify-center gap-2 rounded-sm px-7 py-4 text-sm font-black uppercase tracking-wider text-background";
 
@@ -115,34 +117,6 @@ export default function BlogPostPage() {
               </div>
             </div>
 
-            <div className="rounded-sm border border-gold/15 bg-gradient-to-br from-gold/10 via-card to-card p-6">
-              <div className="section-label mb-3">
-                {SHOP_ENABLED ? (locale === "en" ? "Shop" : "Sklep") : (locale === "en" ? "Contact" : "Kontakt")}
-              </div>
-              <h2 className="font-display text-2xl font-black text-white">
-                {locale === "en" ? "Need a similar result for your brand" : "Chcesz podobny efekt dla swojej marki"}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-white/65">
-                {SHOP_ENABLED
-                  ? (locale === "en"
-                    ? "You can move straight from the article to the service packages and choose the right scope online."
-                    : "Możesz przejść prosto z artykułu do pakietów usług i wybrać odpowiedni zakres online.")
-                  : (locale === "en"
-                    ? "Get in touch – I reply within 24h on business days."
-                    : "Napisz – odpowiadam do 24h w dni robocze.")}
-              </p>
-              {SHOP_ENABLED ? (
-                <Link href={getStaticPath("order")} className={asideCtaClass}>
-                  {locale === "en" ? "Go to shop" : "Przejdź do sklepu"}
-                  <ArrowRight size={16} />
-                </Link>
-              ) : (
-                <a href="/#kontakt" className={asideCtaClass}>
-                  {locale === "en" ? "Get in touch" : "Napisz do nas"}
-                  <ArrowRight size={16} />
-                </a>
-              )}
-            </div>
           </aside>
         </div>
       </section>
@@ -161,8 +135,8 @@ export default function BlogPostPage() {
                     ? "Check the service packages and order a project online without a long email chain."
                     : "Sprawdź pakiety usług i zamów projekt online bez rozwleczonej wymiany wiadomości.")
                   : (locale === "en"
-                    ? "Tell me briefly what you need – I reply within 24h on business days."
-                    : "Opisz krótko, czego potrzebujesz – odpowiadam do 24h w dni robocze.")}
+                    ? "Tell us briefly what you need. We reply within 24h on business days."
+                    : "Opisz krótko, czego potrzebujesz – odpowiadamy do 24h w dni robocze.")}
               </p>
             </div>
             {SHOP_ENABLED ? (
@@ -171,7 +145,7 @@ export default function BlogPostPage() {
                 <ArrowRight size={16} />
               </Link>
             ) : (
-              <a href="/#kontakt" className={bottomCtaClass}>
+              <a href={getStaticPath("home") + "#kontakt"} className={bottomCtaClass}>
                 {locale === "en" ? "Get in touch" : "Napisz do nas"}
                 <ArrowRight size={16} />
               </a>

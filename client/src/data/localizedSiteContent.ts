@@ -1,17 +1,12 @@
 import type { Locale } from "@/lib/localeRoutes";
+import { polishDeep } from "@/lib/typography";
 import {
-  blogPosts,
-  companyStats,
-  faqs,
-  getBlogPostBySlug,
-  getFeaturedServices,
-  getHomepageProjects,
-  getProjectBySlug,
-  getRelatedProjects,
-  getServiceBySlug,
-  projects,
-  services,
-  testimonials,
+  blogPosts as blogPostsRaw,
+  companyStats as companyStatsRaw,
+  faqs as faqsRaw,
+  projects as projectsRaw,
+  services as servicesRaw,
+  testimonials as testimonialsRaw,
 } from "./siteContent";
 import {
   blogPostsEn,
@@ -22,6 +17,14 @@ import {
   testimonialsEn,
 } from "./siteContentEn";
 
+/* Polskie treści z twardymi spacjami (jednoliterowe spójniki, półpauzy) – liczone raz przy starcie. */
+const services = polishDeep(servicesRaw);
+const projects = polishDeep(projectsRaw);
+const testimonials = polishDeep(testimonialsRaw);
+const faqs = polishDeep(faqsRaw);
+const blogPosts = polishDeep(blogPostsRaw);
+const companyStats = polishDeep(companyStatsRaw);
+
 export function getCompanyStats(locale: Locale) {
   return locale === "en" ? companyStatsEn : companyStats;
 }
@@ -31,15 +34,11 @@ export function getServices(locale: Locale) {
 }
 
 export function getServiceBySlugLocalized(locale: Locale, slug: string) {
-  return locale === "en"
-    ? servicesEn.find((service) => service.slug === slug)
-    : getServiceBySlug(slug);
+  return getServices(locale).find((service) => service.slug === slug);
 }
 
 export function getFeaturedServicesLocalized(locale: Locale) {
-  return locale === "en"
-    ? servicesEn.filter((service) => service.featured)
-    : getFeaturedServices();
+  return getServices(locale).filter((service) => service.featured);
 }
 
 export function getProjects(locale: Locale) {
@@ -47,19 +46,15 @@ export function getProjects(locale: Locale) {
 }
 
 export function getHomepageProjectsLocalized(locale: Locale) {
-  return locale === "en" ? projectsEn.slice(0, 6) : getHomepageProjects();
+  return getProjects(locale).slice(0, 6);
 }
 
 export function getProjectBySlugLocalized(locale: Locale, slug: string) {
-  return locale === "en"
-    ? projectsEn.find((project) => project.slug === slug)
-    : getProjectBySlug(slug);
+  return getProjects(locale).find((project) => project.slug === slug);
 }
 
 export function getRelatedProjectsLocalized(locale: Locale, projectSlugs: string[]) {
-  return locale === "en"
-    ? projectsEn.filter((project) => projectSlugs.includes(project.slug))
-    : getRelatedProjects(projectSlugs);
+  return getProjects(locale).filter((project) => projectSlugs.includes(project.slug));
 }
 
 export function getTestimonials(locale: Locale) {
@@ -75,7 +70,5 @@ export function getBlogPosts(locale: Locale) {
 }
 
 export function getBlogPostBySlugLocalized(locale: Locale, slug: string) {
-  return locale === "en"
-    ? blogPostsEn.find((post) => post.slug === slug)
-    : getBlogPostBySlug(slug);
+  return getBlogPosts(locale).find((post) => post.slug === slug);
 }

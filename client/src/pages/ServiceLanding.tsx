@@ -14,6 +14,7 @@ import {
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { track } from "@/lib/analytics";
 import { isShopOnlyFaq } from "@/lib/faqVisibility";
+import { getServicePageMeta } from "@/seo/pageMeta";
 
 /**
  * Strona usługi w trybie wizytówki (SHOP_ENABLED = false): bez cen, pakietów i koszyka.
@@ -36,7 +37,7 @@ export default function ServiceLanding({ slug }: { slug: string }) {
   const { locale, getStaticPath, getPortfolioDetailPath, getServicePath } = useLocale();
   const service = getServiceBySlugLocalized(locale, slug);
   const stats = getCompanyStats(locale);
-  const trust = [stats[0], stats[1], stats[3]].filter(Boolean);
+  const trust = stats.slice(0, 3);
   const projects = service ? getRelatedProjectsLocalized(locale, service.portfolioSlugs) : [];
   const faqs = getFaqs(locale)
     .filter((faq) => !isShopOnlyFaq(faq))
@@ -45,7 +46,7 @@ export default function ServiceLanding({ slug }: { slug: string }) {
   const t =
     locale === "en"
       ? {
-          kicker: "Graphic design studio · Rzeszów / Kolbuszowa",
+          kicker: "Creative agency · Rzeszów / Kolbuszowa",
           local: "Rzeszów, Kolbuszowa and remotely – for companies across Poland.",
           ask: "Ask for a quote",
           work: "See examples",
@@ -64,10 +65,9 @@ export default function ServiceLanding({ slug }: { slug: string }) {
           prefill: (name: string) => `Hello, I'm interested in: ${name}.\n\n`,
           notFound: "Service not found",
           back: "Back to home",
-          titleSuffix: "graphic design studio",
         }
       : {
-          kicker: "Studio graficzne · Rzeszów / Kolbuszowa",
+          kicker: "Agencja kreatywna · Rzeszów / Kolbuszowa",
           local: "Rzeszów, Kolbuszowa i zdalnie – dla firm z całej Polski.",
           ask: "Zapytaj o wycenę",
           work: "Zobacz realizacje",
@@ -86,7 +86,6 @@ export default function ServiceLanding({ slug }: { slug: string }) {
           prefill: (name: string) => `Dzień dobry, interesuje mnie: ${name}.\n\n`,
           notFound: "Nie znaleziono usługi",
           back: "Wróć na stronę główną",
-          titleSuffix: "Rzeszów, Kolbuszowa i cała Polska",
         };
 
   const steps =
@@ -104,11 +103,14 @@ export default function ServiceLanding({ slug }: { slug: string }) {
           ["Przekazanie", "Odbierasz gotowe pliki pod web, druk i wdrożenie."],
         ];
 
-  usePageMeta(
-    service ? `${service.name} – ${t.titleSuffix} | DatiVe Design` : `${t.notFound} | DatiVe Design`,
-    service?.shortDescription ?? t.notFound,
-    { locale, path: service ? getServicePath(service.slug) : getStaticPath("home") },
-  );
+  const meta = service
+    ? getServicePageMeta(service, locale)
+    : { title: `${t.notFound} | DatiVe Design`, description: t.notFound };
+  usePageMeta(meta.title, meta.description, {
+    locale,
+    path: service ? getServicePath(service.slug) : getStaticPath("home"),
+    robots: service ? "index, follow" : "noindex, follow",
+  });
 
   if (!service) {
     return (
@@ -319,7 +321,7 @@ export default function ServiceLanding({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <ContactSection />
+      <ContactSection agency />
     </SiteLayout>
   );
 }

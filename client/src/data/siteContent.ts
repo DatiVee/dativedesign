@@ -36,6 +36,8 @@ export type Project = {
   application: string;
   image: string;
   tags: string[];
+  /** Ukryty: brak prawdziwych zdjęć realizacji. Usuń, gdy dodasz właściwe zdjęcie. */
+  draft?: boolean;
 };
 
 export type Testimonial = {
@@ -69,7 +71,6 @@ export type BlogPost = {
 export const companyStats = [
   { value: "300+", label: "obsłużonych klientów" },
   { value: "100%", label: "rekomendacji" },
-  { value: "20", label: "usług w ofercie" },
   { value: "24h", label: "czas odpowiedzi" },
 ] as const;
 
@@ -1145,9 +1146,10 @@ export const services: Service[] = [
   },
 ];
 
-export const projects: Project[] = [
+const projectEntries: Project[] = [
   {
     slug: "free-premium-beer",
+    draft: true,
     title: "Nowa etykieta, nowa jakość",
     category: "Opakowania",
     client: "Free Premium Beer",
@@ -1167,11 +1169,12 @@ export const projects: Project[] = [
     goal: "Połączyć naturalny charakter produktu z elegancką formą premium.",
     outcome: "Marka dostała wyraźny, estetyczny język wizualny pod sprzedaż i prezentację.",
     application: "Wizytówki, gift cardy, materiały promocyjne.",
-    image: "/portfolio1.jpg",
+    image: "/portfolio3.jpg",
     tags: ["branding", "druk", "premium"],
   },
   {
     slug: "royal-customs",
+    draft: true,
     title: "Wizytówki dla królewskiej marki",
     category: "Wizytówki",
     client: "Royal Customs",
@@ -1220,6 +1223,7 @@ export const projects: Project[] = [
   },
   {
     slug: "studio-aurora",
+    draft: true,
     title: "Identyfikacja dla marki beauty",
     category: "Branding",
     client: "Studio Aurora",
@@ -1232,6 +1236,7 @@ export const projects: Project[] = [
   },
   {
     slug: "mondo-pasta",
+    draft: true,
     title: "Menu i materiały restauracyjne",
     category: "Ulotki",
     client: "Mondo Pasta",
@@ -1244,6 +1249,7 @@ export const projects: Project[] = [
   },
   {
     slug: "nord-craft",
+    draft: true,
     title: "Seria etykiet produktowych",
     category: "Opakowania",
     client: "Nord Craft",
@@ -1256,6 +1262,7 @@ export const projects: Project[] = [
   },
   {
     slug: "blackline-auto",
+    draft: true,
     title: "Key visual kampanii",
     category: "Bannery",
     client: "Blackline Auto",
@@ -1268,6 +1275,7 @@ export const projects: Project[] = [
   },
   {
     slug: "atelier-form",
+    draft: true,
     title: "Logo i materiały startowe",
     category: "Logo",
     client: "Atelier Form",
@@ -1280,6 +1288,7 @@ export const projects: Project[] = [
   },
   {
     slug: "vero-casa",
+    draft: true,
     title: "Katalog kolekcji premium",
     category: "Ulotki",
     client: "Vero Casa",
@@ -1292,6 +1301,9 @@ export const projects: Project[] = [
   },
 ];
 
+/** Na stronie są tylko realizacje z prawdziwymi zdjęciami – wpisy z `draft: true` są ukryte. */
+export const projects = projectEntries.filter((project) => !project.draft);
+
 export const testimonials: Testimonial[] = [
   {
     id: "ewelina",
@@ -1303,7 +1315,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: "fpb",
-    name: "Klient Free Premium Beer",
+    name: "Free Premium Beer",
     company: "Free Premium Beer",
     service: "Etykieta",
     rating: 5,
@@ -1319,7 +1331,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: "royal",
-    name: "Klient Royal Customs",
+    name: "Royal Customs",
     company: "Royal Customs",
     service: "Wizytówki",
     rating: 5,

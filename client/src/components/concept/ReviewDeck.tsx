@@ -147,7 +147,7 @@ export function ReviewDeck({ reviews, labels }: { reviews: Testimonial[]; labels
               <footer className="c-deck__who">
                 <b>{review.name}</b>
                 <span>
-                  {review.company} · {review.service}
+                  {review.company === review.name ? review.service : `${review.company} · ${review.service}`}
                 </span>
               </footer>
             </article>

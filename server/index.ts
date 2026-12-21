@@ -933,8 +933,16 @@ async function startServer() {
   ];
   const staticPath = staticCandidates.find((candidate) => existsSync(candidate)) ?? staticCandidates[0];
 
+  // Dawny podgląd konceptu jest teraz stroną główną.
+  app.get(["/koncept", "/koncept/"], (_req, res) => res.redirect(301, "/"));
+  app.get(["/en/concept", "/en/concept/"], (_req, res) => res.redirect(301, "/en"));
+
   app.use(
     express.static(staticPath, {
+      // HTML stron obsługuje handler niżej (osobny plik na podstronę z scripts/prerender.ts),
+      // a katalogi podstron nie dostają przekierowania na adres z ukośnikiem na końcu.
+      index: false,
+      redirect: false,
       setHeaders(res, filePath) {
         // Hashowane assety Vite - cache na rok; reszta (obrazki itd.) - doba.
         if (filePath.includes(`${path.sep}assets${path.sep}`)) {
@@ -946,9 +954,24 @@ async function startServer() {
     })
   );
 
-  app.get("*", (_req, res) => {
+  // Podstrona ma własny HTML z właściwym tytułem, opisem i canonical (dist/public/<ścieżka>/index.html).
+  // Nieznane ścieżki dostają główny index.html, a trasę rozwiązuje aplikacja w przeglądarce.
+  const fallbackHtml = path.join(staticPath, "index.html");
+  const pageHtmlFor = (requestPath: string) => {
+    let decoded: string;
+    try {
+      decoded = decodeURIComponent(requestPath);
+    } catch {
+      return fallbackHtml;
+    }
+    const candidate = path.join(staticPath, path.normalize(decoded), "index.html");
+    const insideStatic = candidate.startsWith(staticPath + path.sep);
+    return insideStatic && existsSync(candidate) ? candidate : fallbackHtml;
+  };
+
+  app.get("*", (req, res) => {
     res.setHeader("Cache-Control", "no-cache");
-    res.sendFile(path.join(staticPath, "index.html"));
+    res.sendFile(pageHtmlFor(req.path));
   });
 
   // Globalna siatka bezpieczeństwa - błąd w handlerze nie zabija procesu.

@@ -2,6 +2,7 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { useLocale } from "@/contexts/LocaleContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { getStaticPageMeta } from "@/seo/pageMeta";
 
 /*
  * Polityka prywatności (RODO + cookies). Treść jest wzorem przygotowanym na podstawie tego,
@@ -161,13 +162,8 @@ export default function PrivacyPolicy() {
   const { locale, getStaticPath } = useLocale();
   const content = CONTENT[locale];
 
-  usePageMeta(
-    `${content.title} | DatiVe Design`,
-    locale === "en"
-      ? "How DatiVe Design processes personal data and uses cookies: controller, purposes, recipients, retention and your rights."
-      : "Jak DatiVe Design przetwarza dane osobowe i używa plików cookies: administrator, cele, odbiorcy, okres przechowywania i Twoje prawa.",
-    { locale, path: getStaticPath("privacy") },
-  );
+  const meta = getStaticPageMeta("privacy", locale);
+  usePageMeta(meta.title, meta.description, { locale, path: getStaticPath("privacy") });
 
   return (
     <SiteLayout>

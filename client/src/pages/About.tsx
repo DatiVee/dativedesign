@@ -6,6 +6,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { useLocale } from "@/contexts/LocaleContext";
 import { getCompanyStats } from "@/data/localizedSiteContent";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { getStaticPageMeta } from "@/seo/pageMeta";
 import { SHOP_ENABLED } from "@/siteConfig";
 
 export default function About() {
@@ -14,12 +15,8 @@ export default function About() {
   const ctaClass =
     "inline-flex items-center gap-2 rounded-sm bg-gold px-7 py-4 text-sm font-black uppercase tracking-wider text-background";
 
-  usePageMeta(
-    locale === "en" ? "About | DatiVe Design" : "O nas | DatiVe Design",
-    locale === "en" ? "Meet DatiVe Design, learn about the process, the design approach and why clients choose direct collaboration without middlemen."
-      : "Poznaj DatiVe Design, proces pracy, podejście do projektów i powody, dla których klienci wybierają bezpośrednią współpracę bez pośredników.",
-    { locale, path: getStaticPath("about") }
-  );
+  const meta = getStaticPageMeta("about", locale);
+  usePageMeta(meta.title, meta.description, { locale, path: getStaticPath("about") });
 
   return (
     <SiteLayout>
@@ -27,11 +24,11 @@ export default function About() {
         <Reveal>
           <SectionHeading
             as="h1"
-            eyebrow={locale === "en" ? "About" : "O nas"}
-            title={locale === "en" ? "Graphic design built for real business use" : "Projektowanie graficzne tworzone pod realny biznes"}
+            eyebrow={locale === "en" ? "About us" : "O nas"}
+            title={locale === "en" ? "DatiVe Design creative agency" : "Agencja kreatywna DatiVe Design"}
             description={
-              locale === "en" ? "DatiVe Design combines premium aesthetics with practical thinking. The goal is not only to make things look good, but to give the brand materials that sell, build trust and stay consistent everywhere."
-                : "DatiVe Design łączy premium estetykę z praktycznym podejściem. Tu nie chodzi tylko o to, żeby projekt dobrze wyglądał, ale żeby wspierał sprzedaż, budował zaufanie i trzymał spójność marki."
+              locale === "en" ? "We design visual identities, packaging and print advertising for businesses in Rzeszów, Kolbuszowa and across Poland."
+                : "Tworzymy identyfikacje wizualne, projektujemy opakowania i przygotowujemy reklamy do druku. Pracujemy z firmami z Rzeszowa, Kolbuszowej i całej Polski."
             }
           />
         </Reveal>
@@ -43,8 +40,8 @@ export default function About() {
             {locale === "en" ? "Who we are" : "Kim jesteśmy"}
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-white/65">
-            {locale === "en" ? "DatiVe Design is a graphic design studio working with brands that want to look stronger, more modern and more professional in front of their clients. The focus is on logo design, branding, print and promotional graphics."
-              : "DatiVe Design to studio graficzne dla marek, które chcą wyglądać mocniej, nowocześniej i bardziej profesjonalnie w oczach swoich klientów. Główny nacisk idzie na logo, branding, druk i grafiki reklamowe."}
+            {locale === "en" ? "DatiVe Design is a creative agency working with brands that want to look stronger, more modern and more professional in front of their clients. We design logos, visual identities and print materials. We also run DrukBanera and Studio by DrukBanera."
+              : "DatiVe Design to agencja kreatywna dla marek, które chcą wyglądać mocniej, nowocześniej i bardziej profesjonalnie w oczach swoich klientów. Projektujemy logo, identyfikacje wizualne i materiały reklamowe. Prowadzimy też marki DrukBanera i Studio by DrukBanera."}
           </p>
           <p className="mt-4 text-sm leading-relaxed text-white/65">
             {locale === "en" ? "Every project is handled directly, with a structured process and a clear scope. No random agency-style relay, no unnecessary layers, just focused collaboration and a result that makes sense in practice."
@@ -113,7 +110,7 @@ export default function About() {
             title={locale === "en" ? "Data that builds trust" : "Dane, które budują zaufanie"}
           />
         </Reveal>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-10 grid gap-5 sm:grid-cols-3">
           {companyStats.map((stat, index) => (
             <Reveal key={stat.label} delay={(index % 4) * 80} as="div" className="rounded-sm border border-white/5 bg-card p-6">
               <div className="font-display text-4xl font-black text-gold">{stat.value}</div>
@@ -140,8 +137,8 @@ export default function About() {
                 {SHOP_ENABLED
                   ? (locale === "en" ? "You can go straight to the service packages, compare options and choose the scope that matches your brand."
                     : "Możesz od razu przejść do pakietów usług, porównać opcje i wybrać zakres dopasowany do Twojej marki.")
-                  : (locale === "en" ? "Get in touch – I reply within 24h on business days."
-                    : "Napisz – odpowiadam do 24h w dni robocze.")}
+                  : (locale === "en" ? "Get in touch. We reply within 24h on business days."
+                    : "Napisz – odpowiadamy do 24h w dni robocze.")}
               </p>
             </div>
             {SHOP_ENABLED ? (
@@ -150,7 +147,7 @@ export default function About() {
                 <ArrowRight size={16} />
               </Link>
             ) : (
-              <a href="/#kontakt" className={ctaClass}>
+              <a href={getStaticPath("home") + "#kontakt"} className={ctaClass}>
                 {locale === "en" ? "Get in touch" : "Napisz do nas"}
                 <ArrowRight size={16} />
               </a>
