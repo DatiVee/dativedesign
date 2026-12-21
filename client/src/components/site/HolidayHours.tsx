@@ -33,7 +33,7 @@ export function HolidayHours() {
         <span><b>{en ? "28–31 December" : "28–31 grudnia"}</b>{" "}
           {en ? "Order processing" : "Realizacja zamówień"}{" "}<span className="dv-hours">8:00–16:00</span></span>
         <em><Sparkle size={14} fill="currentColor" aria-hidden="true"/>
-          {en ? "Online orders 24/7" : "Zamówienia online 24/7"}</em>
+          {en ? "Online inquiries 24/7" : "Zapytania online 24/7"}</em>
       </div>
     </aside>
   );
