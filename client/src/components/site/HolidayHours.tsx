@@ -29,7 +29,7 @@ export function HolidayHours() {
           {en ? "Merry Christmas and a Happy New Year!" : "Wesołych Świąt i szczęśliwego Nowego Roku!"}
         </strong>
         <span><b>{en ? "24–27 December and 1–3 January" : "24–27 grudnia i 1–3 stycznia"}</b>{" "}
-          {en ? "Office and print shop closed" : "Biuro i drukarnia nieczynne"}</span>
+          {en ? "Agency closed" : "Agencja nieczynna"}</span>
         <span><b>{en ? "28–31 December" : "28–31 grudnia"}</b>{" "}
           {en ? "Order processing" : "Realizacja zamówień"}{" "}<span className="dv-hours">8:00–16:00</span></span>
         <em><Sparkle size={14} fill="currentColor" aria-hidden="true"/>
