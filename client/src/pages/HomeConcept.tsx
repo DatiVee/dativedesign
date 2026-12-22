@@ -83,26 +83,6 @@ function Label({ n, children }: { n?: string; children: ReactNode }) {
   );
 }
 
-/** "300+" → licznik w czystym CSS (@property), sufiks złoty. */
-function Stat({ value, label }: { value: string; label: string }) {
-  const match = value.match(/^(\d+)\s*(.*)$/);
-  return (
-    <div className="c-stat">
-      {/* c-measure: linie pomocnicze typografii (wysokość wersalików i linia bazowa) rysowane przy przewijaniu */}
-      <div className="c-measure">
-        {match ? (
-          <div className="c-num" style={cssVars({ "--c-n": Number(match[1]) })} aria-label={value}>
-            {match[2] ? <span className="c-num__suffix">{match[2]}</span> : null}
-          </div>
-        ) : (
-          <div className="c-num">{value}</div>
-        )}
-      </div>
-      <div className="c-stat__label">{label}</div>
-    </div>
-  );
-}
-
 /** Mniejszy znak w budowie w sekcji kontaktu – rysuje się, gdy sekcja wjedzie na ekran. */
 function SectionVectorMark({ interactive }: { interactive: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -332,9 +312,9 @@ export default function HomeConcept() {
         ]
       : [
           ["Brief", "Ustalamy cel, zakres i termin – prostym językiem.", "Jasny zakres, termin i wycena w jednej wiadomości."],
-          ["Kierunek", "Dostajesz koncepcję wizualną dopasowaną do marki i odbiorcy.", "Koncepcja do akceptacji, zanim ruszy dopracowanie."],
-          ["Dopracowanie", "Szlifujemy projekt na bazie uwag, które realnie go rozwijają.", "Poprawki w ustalonych rundach – bez niespodzianek."],
-          ["Przekazanie", "Odbierasz gotowe pliki pod web, druk i wdrożenie.", "Pliki produkcyjne do druku i na ekran (PDF, SVG, PNG, JPG)."],
+          ["Kierunek", "Pokazujemy, jak projekt będzie wyglądał w użyciu.", "Wybierasz kierunek projektu."],
+          ["Dopracowanie", "Zbieramy uwagi i dopracowujemy wybraną wersję.", "Akceptujesz ostateczną wersję."],
+          ["Przekazanie", "Przekazujemy gotowe materiały i pliki źródłowe zgodnie z ofertą.", "Pliki produkcyjne do druku i na ekran (PDF, SVG, PNG, JPG)."],
         ],
   );
 
@@ -461,7 +441,7 @@ export default function HomeConcept() {
               <Label n="03">{t.numbersKicker}</Label>
               <div className="c-stats">
                 {stats.map((stat) => (
-                  <Stat key={stat.label} value={stat.value} label={stat.label} />
+                  <div key={stat.label}><strong>{stat.value}</strong><span>{stat.value === "24h" ? (locale === "en" ? "Reply time on business days" : "Na odpowiedź w dni robocze") : stat.label}</span></div>
                 ))}
               </div>
             </div>
@@ -487,17 +467,17 @@ export default function HomeConcept() {
               <div className="container">
                 <Label n="05">{t.reviewsKicker}</Label>
                 <div className="agency-heading">
-                  <h2>{locale === "en" ? "Client feedback" : "Głosy klientów"}</h2>
+                  <h2>{locale === "en" ? "Client reviews" : "Opinie klientów"}</h2>
                   <Link href={getStaticPath("reviews")} className="c-link">{t.reviewsAll} <ArrowRight size={16}/></Link>
                 </div>
-                <div className="agency-quotes">
+                <div className="studio-reviews">
                   {testimonials.slice(0,3).map(review => (
                     <figure key={review.id}>
                       <div className="c-stars" aria-label={review.rating + "/5"}>
                         {Array.from({length:review.rating},(_,i)=><Star key={i} size={15} fill="currentColor"/>)}
                       </div>
                       <blockquote>„{review.quote}”</blockquote>
-                      <figcaption>{review.name}<small>{review.service}</small></figcaption>
+                      <figcaption><b>{review.name}</b><small>{review.service}</small></figcaption>
                     </figure>
                   ))}
                 </div>

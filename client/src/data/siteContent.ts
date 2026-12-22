@@ -797,7 +797,7 @@ export const services: Service[] = [
     seoText: [
       "Projekt vouchera ma znaczenie wszędzie tam, gdzie marka sprzedaje usługi lub produkty w formie prezentu, pakietu albo oferty ograniczonej czasowo. Estetyka vouchera wpływa na odbiór jego wartości.",
       "Dobrze przygotowany voucher powinien wyglądać spójnie z marką i jednocześnie być czytelny w użyciu. Liczy się układ, hierarchia treści i jakość wykończenia.",
-      "Voucher to realne narzędzie sprzedaży. To nie tylko ozdobna karta, ale materiał, który może zwiększać wartość koszyka i wzmacniać wizerunek Twojej marki.",
+      "Na voucherze wyróżniamy nazwę usługi, termin ważności i sposób rezerwacji. Dzięki temu obdarowana osoba wie, jak skorzystać z prezentu.",
     ],
     featured: false,
     category: "Druk",
@@ -1343,19 +1343,19 @@ export const faqs: FaqItem[] = [
   {
     id: "czas",
     question: "Ile trwa realizacja projektu?",
-    answer: "Zależy od zakresu, ale małe projekty zamykają się zwykle w 2-5 dni roboczych, a branding i większe pakiety potrzebują więcej czasu.",
+    answer: "Zależy od zakresu, ale małe projekty zamykają się zwykle w 2–5 dni roboczych, a branding i większe projekty potrzebują więcej czasu.",
     category: "realizacja",
   },
   {
     id: "poprawki",
-    question: "Ile poprawek zawiera pakiet?",
-    answer: "Każdy pakiet ma określoną liczbę tur poprawek. Dzięki temu proces jest przewidywalny i nie rozciąga się bez końca.",
+    question: "Ile rund poprawek obejmuje projekt?",
+    answer: "Liczbę rund ustalamy przed rozpoczęciem pracy i wpisujemy do oferty. W każdej rundzie możesz przekazać kilka uwag jednocześnie.",
     category: "realizacja",
   },
   {
     id: "dodatkowe-poprawki",
     question: "Co jeśli potrzebuję dodatkowych poprawek?",
-    answer: "Da się to rozszerzyć. Najlepiej od razu dobrać pakiet do skali projektu, ale jeśli temat się rozrośnie, dodatkowe zmiany można rozliczyć osobno.",
+    answer: "Opisz, co jeszcze wymaga zmiany. Poprawki poza uzgodnionym zakresem możemy rozliczyć osobno.",
     category: "realizacja",
   },
   {
@@ -1366,7 +1366,7 @@ export const faqs: FaqItem[] = [
   },
   {
     id: "brief-start",
-    question: "Czy muszę mieć gotowy brief przed zakupem",
+    question: "Czy muszę mieć gotowy brief przed kontaktem",
     answer: "Nie. Jeśli masz tylko ogólny pomysł, to wystarczy. Po wysłaniu zapytania możesz uzupełnić brief, który porządkuje cele, styl, materiały i inspiracje potrzebne do startu.",
     category: "proces",
   },
@@ -1379,19 +1379,19 @@ export const faqs: FaqItem[] = [
   {
     id: "pliki",
     question: "Jakie pliki dostaję na końcu",
-    answer: "W zależności od usługi: PNG, JPG, SVG, PDF oraz pliki produkcyjne pod druk. Zakres plików jest opisany przy każdym pakiecie.",
+    answer: "W zależności od usługi: PNG, JPG, SVG, PDF oraz pliki produkcyjne pod druk. Listę formatów ustalamy w ofercie.",
     category: "pliki",
   },
   {
     id: "pliki-editable",
     question: "Czy dostaję pliki edytowalne",
-    answer: "Tak, przy usługach takich jak logo, branding czy materiały do druku możesz otrzymać pliki robocze lub produkcyjne. Zakres zależy od pakietu i jest zawsze podany przy ofercie.",
+    answer: "Tak, przy usługach takich jak logo, branding czy materiały do druku możesz otrzymać pliki robocze lub produkcyjne. Zakres przekazywanych plików określamy w ofercie.",
     category: "pliki",
   },
   {
     id: "pliki-print",
     question: "Czy projekty są przygotowane do druku",
-    answer: "Tak. Materiały drukowane przygotowuję ze spadami, odpowiednim kolorem i formatem pod drukarnię. Jeśli masz konkretne wytyczne od drukarni, można je uwzględnić już na starcie.",
+    answer: "Tak. Materiały drukowane przygotowujemy ze spadami, odpowiednim kolorem i formatem pod drukarnię. Jeśli masz konkretne wytyczne od drukarni, można je uwzględnić już na starcie.",
     category: "pliki",
   },
   {
@@ -1409,12 +1409,12 @@ export const faqs: FaqItem[] = [
   {
     id: "platnosci",
     question: "Jak wyglądają płatności",
-    answer: "Zapytanie o wycenę jest bezpłatne. Dodajesz usługi do koszyka i wysyłasz zapytanie, a wycenę i sposób płatności ustalamy mailowo — najczęściej przelew na podstawie faktury.",
+    answer: "Zapytanie o wycenę jest bezpłatne. Opisz projekt w formularzu. Następnie wycenę i sposób płatności ustalamy mailowo — najczęściej przelew na podstawie faktury.",
     category: "platnosci",
   },
   {
     id: "faktura",
-    question: "Czy wystawiasz fakturę",
+    question: "Czy wystawiacie fakturę",
     answer: "Tak, zamówienie może być zrealizowane na dane firmowe. Dane do faktury najlepiej podać już w formularzu zapytania albo w briefie po akceptacji wyceny.",
     category: "platnosci",
   },
@@ -1426,14 +1426,14 @@ export const faqs: FaqItem[] = [
   },
   {
     id: "brief",
-    question: "Co dzieje się po zakupie usługi",
+    question: "Co dzieje się po wysłaniu zapytania",
     answer: "Po wysłaniu zapytania możesz uzupełnić krótki brief, w którym podajesz wszystkie informacje potrzebne do rozpoczęcia projektu.",
     category: "proces",
   },
   {
     id: "kontakt",
     question: "Czy kontakt odbywa się bezpośrednio z projektantem",
-    answer: "Tak. Nie ma tu agencyjnego chaosu ani przerzucania informacji między kilkoma osobami. Rozmawiasz bezpośrednio o zakresie, poprawkach i finalnym kierunku projektu.",
+    answer: "Tak. Rozmawiasz bezpośrednio o zakresie, poprawkach i finalnym kierunku projektu.",
     category: "proces",
   },
 ];
@@ -1451,7 +1451,7 @@ export const blogPosts: BlogPost[] = [
     content: [
       "Cena projektu logo nie bierze się z powietrza. Liczy się nie tylko sam efekt wizualny, ale też proces, liczba wariantów, poziom dopracowania i zakres plików końcowych.",
       "Dla jednej firmy wystarczy prosty znak na start, a dla innej potrzebny jest mocniejszy system oparty o branding, materiały sprzedażowe i spójne wdrożenie w różnych kanałach.",
-      "Dlatego na stronie warto pokazywać pakiety i jasno opisywać, co klient kupuje, a nie wrzucać jedną cenę bez kontekstu.",
+      "Porównując wyceny, sprawdź liczbę propozycji, rund poprawek i formaty plików, które otrzymasz.",
       "Jeśli klient porównuje oferty, patrzy nie tylko na samą cenę, ale też na to, czy dostaje różne wersje logo, pliki do internetu i druku, ilość poprawek oraz sensowny proces od briefu do finalnych materiałów.",
       "W praktyce najtańsze logo często okazuje się najdroższe, jeśli później trzeba je poprawiać, upraszczać albo projektować od nowa pod stronę, social media czy opakowania.",
       "Dlatego dobra podstrona usługi logo powinna tłumaczyć nie tylko koszt, ale przede wszystkim zakres, wartość i sposób, w jaki projekt będzie działał w realnym biznesie.",

@@ -1,3 +1,4 @@
+import { SERVICE_PAGE_SLUGS } from "@/siteConfig";
 import type { Locale } from "@/lib/localeRoutes";
 import { polishDeep } from "@/lib/typography";
 import {
@@ -30,7 +31,11 @@ export function getCompanyStats(locale: Locale) {
 }
 
 export function getServices(locale: Locale) {
-  return locale === "en" ? servicesEn : services;
+  return (locale === "en" ? servicesEn : services).map(service =>
+    SERVICE_PAGE_SLUGS.some(slug => slug === service.slug)
+      ? { ...service, coverImage: "/agency/" + service.slug + ".webp" }
+      : service
+  );
 }
 
 export function getServiceBySlugLocalized(locale: Locale, slug: string) {

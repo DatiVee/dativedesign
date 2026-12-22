@@ -85,13 +85,13 @@ export default function About() {
           {(locale === "en" ? [
                 ["01", "Brief and goal", "We define the service, the scope, the deadline and what the project should achieve."],
                 ["02", "Direction", "We build a visual concept matched to the brand, audience and practical use."],
-                ["03", "Refinement", "The work is polished within the package, based on feedback that actually moves the project forward."],
+                ["03", "Refinement", "We review your feedback and make the agreed changes."],
                 ["04", "Delivery", "The client receives final files ready for use in print, online or further rollout."],
               ]
             : [
                 ["01", "Brief i cel", "Ustalamy usługę, zakres, termin i to, co projekt ma osiągnąć."],
                 ["02", "Kierunek", "Budujemy koncepcję wizualną dopasowaną do marki, odbiorcy i realnego zastosowania."],
-                ["03", "Dopracowanie", "Projekt jest szlifowany w ramach pakietu, ale na bazie uwag, które faktycznie go rozwijają."],
+                ["03", "Dopracowanie", "Zbieramy Twoje uwagi i wprowadzamy uzgodnione zmiany."],
                 ["04", "Przekazanie", "Na końcu klient dostaje gotowe pliki przygotowane do użycia w druku, online albo dalszym wdrożeniu."],
               ]).map(([step, title, text], index) => (
             <Reveal key={step} delay={(index % 4) * 80} as="article" className="rounded-sm border border-white/5 bg-card p-6 gold-border-hover">

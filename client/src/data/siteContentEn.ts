@@ -1334,21 +1334,21 @@ export const faqsEn: FaqItem[] = [
     id: "czas",
     question: "How long does a project usually take?",
     answer:
-      "It depends on the scope, but smaller jobs usually take 2-5 business days, while branding and larger packages need more time.",
+      "It depends on the scope, but smaller jobs usually take 2-5 business days, while branding and larger projects need more time.",
     category: "delivery",
   },
   {
     id: "poprawki",
     question: "How many revisions are included?",
     answer:
-      "Each package includes a defined number of revision rounds. That keeps the process predictable and prevents endless stretching.",
+      "We agree on the number of revision rounds and include it in your proposal.",
     category: "delivery",
   },
   {
     id: "dodatkowe-poprawki",
-    question: "What if I need more revisions than the package includes?",
+    question: "What if I need extra revisions?",
     answer:
-      "That can be extended. The cleanest route is choosing the right package upfront, but if the project grows, extra revision work can be added separately.",
+      "Tell us what needs to change. Revisions outside the agreed scope can be billed separately.",
     category: "delivery",
   },
   {
@@ -1360,7 +1360,7 @@ export const faqsEn: FaqItem[] = [
   },
   {
     id: "brief-start",
-    question: "Do I need a finished brief before I buy",
+    question: "Do I need a finished brief before contacting you",
     answer:
       "No. Even a general direction is enough to start. After sending your quote request, the optional brief collects goals, style references, materials and practical details needed to begin the project.",
     category: "process",
@@ -1376,14 +1376,14 @@ export const faqsEn: FaqItem[] = [
     id: "pliki",
     question: "What files do I receive at the end",
     answer:
-      "Depending on the service: PNG, JPG, SVG, PDF and production-ready files for print. The exact file list is described in each package.",
+      "Depending on the service: PNG, JPG, SVG, PDF and production-ready files for print. The exact file list is described in the proposal.",
     category: "files",
   },
   {
     id: "pliki-editable",
     question: "Do I receive editable files",
     answer:
-      "Yes. For services like logo design, branding or print materials, editable or production-ready files can be included. The exact scope depends on the package and is always described in the offer.",
+      "Yes. For services like logo design, branding or print materials, editable or production-ready files can be included. The exact scope depends on the project and is always described in the offer.",
     category: "files",
   },
   {
@@ -1411,7 +1411,7 @@ export const faqsEn: FaqItem[] = [
     id: "platnosci",
     question: "How do payments work",
     answer:
-      "Requesting a quote is free. You add services to the cart and send an inquiry, then we agree on the price and payment details by email — usually a bank transfer based on an invoice.",
+      "Requesting a quote is free. Describe your project in the form. Then we agree on the price and payment details by email — usually a bank transfer based on an invoice.",
     category: "payments",
   },
   {
@@ -1430,7 +1430,7 @@ export const faqsEn: FaqItem[] = [
   },
   {
     id: "brief",
-    question: "What happens after buying the service",
+    question: "What happens after sending an inquiry",
     answer:
       "After sending a quote request, you can fill in a short brief with all the information needed to start the project.",
     category: "process",
@@ -1439,7 +1439,7 @@ export const faqsEn: FaqItem[] = [
     id: "kontakt",
     question: "Do I work directly with the designer",
     answer:
-      "Yes. There is no agency-style relay between multiple people. You discuss scope, revisions and final direction directly with the person handling the design work.",
+      "Yes. You discuss scope, revisions and final direction directly with the person handling the design work.",
     category: "process",
   },
 ];
@@ -1458,7 +1458,7 @@ export const blogPostsEn: BlogPost[] = [
     content: [
       "Logo pricing is never random. What matters is not only the final visual result, but also the process, the number of options, the level of refinement and the scope of final deliverables.",
       "One brand may only need a straightforward starter mark, while another needs a stronger system connected to branding, sales materials and deployment across channels.",
-      "That is why the site should present packages clearly and explain what the client is buying instead of throwing out one generic number with no context.",
+      "When comparing proposals, check the number of concepts, revision rounds and file formats included.",
       "When clients compare offers, they do not only compare the number. They also look at logo versions, print and digital files, revision scope and whether the process feels clear from brief to final delivery.",
       "In practice, the cheapest logo often becomes the most expensive one later if it needs redesigning, simplifying or reworking for packaging, websites or social media.",
       "That is why a strong logo service page should explain not just the cost, but the scope, business value and the way the final identity will function in real use.",

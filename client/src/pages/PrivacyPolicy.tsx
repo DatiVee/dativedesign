@@ -28,7 +28,7 @@ const CONTENT: Record<"pl" | "en", { title: string; intro: string; sections: Sec
         ],
       },
       {
-        heading: "2. Jakie dane przetwarzam, w jakim celu i na jakiej podstawie",
+        heading: "2. Jakie dane przetwarzamy, w jakim celu i na jakiej podstawie",
         items: [
           "Formularz kontaktowy i korespondencja – imię i nazwisko, adres e-mail, treść wiadomości oraz inne dane, które sam podasz. Cel: odpowiedź na zapytanie, przygotowanie oferty i realizacja współpracy. Podstawa: art. 6 ust. 1 lit. b RODO (działania przed zawarciem umowy i jej wykonanie) oraz art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes – obsługa korespondencji).",
           "Rozliczenia – dane potrzebne do wystawienia faktury, jeśli dojdzie do współpracy. Podstawa: art. 6 ust. 1 lit. c RODO (obowiązki wynikające z przepisów podatkowych i rachunkowych).",
@@ -37,10 +37,10 @@ const CONTENT: Record<"pl" | "en", { title: string; intro: string; sections: Sec
         ],
       },
       {
-        heading: "3. Komu przekazuję dane",
+        heading: "3. Komu przekazujemy dane",
         paragraphs: ["Dane mogą trafić wyłącznie do podmiotów, które pomagają prowadzić stronę i działalność:"],
         items: [
-          "Web3Forms – obsługa formularza kontaktowego (przekazuje wiadomość na mój adres e-mail),",
+          "Web3Forms – obsługa formularza kontaktowego (przekazuje wiadomość na nasz adres e-mail),",
           "dostawca hostingu strony (Railway) oraz dostawca poczty e-mail,",
           "Google Ireland Limited – Google Ads (tag Google); pliki cookies Google zapisują się tylko po Twojej zgodzie,",
           "biuro rachunkowe oraz organy publiczne, jeśli wymagają tego przepisy.",
@@ -53,7 +53,7 @@ const CONTENT: Record<"pl" | "en", { title: string; intro: string; sections: Sec
         ],
       },
       {
-        heading: "5. Jak długo przechowuję dane",
+        heading: "5. Jak długo przechowujemy dane",
         items: [
           "korespondencję – przez czas potrzebny do odpowiedzi i współpracy, a później do upływu terminu przedawnienia ewentualnych roszczeń,",
           "dokumenty rozliczeniowe – przez okres wymagany przepisami podatkowymi,",
@@ -81,7 +81,7 @@ const CONTENT: Record<"pl" | "en", { title: string; intro: string; sections: Sec
       {
         heading: "8. Czy muszę podać dane",
         paragraphs: [
-          "Podanie danych jest dobrowolne, ale bez adresu e-mail albo numeru telefonu nie odpowiem na Twoje zapytanie. Nie podejmuję wobec Ciebie decyzji w sposób zautomatyzowany, w tym w oparciu o profilowanie.",
+          "Podanie danych jest dobrowolne, ale bez adresu e-mail albo numeru telefonu nie odpowiemy na Twoje zapytanie. Nie podejmujemy wobec Ciebie decyzji w sposób zautomatyzowany, w tym w oparciu o profilowanie.",
         ],
       },
       {
@@ -114,7 +114,7 @@ const CONTENT: Record<"pl" | "en", { title: string; intro: string; sections: Sec
       {
         heading: "3. Recipients",
         items: [
-          "Web3Forms – contact form handling (forwards your message to my e-mail),",
+          "Web3Forms – contact form handling (forwards your message to our e-mail),",
           "the website hosting provider (Railway) and the e-mail provider,",
           "Google Ireland Limited – Google Ads (Google tag); Google cookies are stored only after your consent,",
           "an accounting office and public authorities where required by law.",
@@ -151,7 +151,7 @@ const CONTENT: Record<"pl" | "en", { title: string; intro: string; sections: Sec
       {
         heading: "8. Is providing data required",
         paragraphs: [
-          "Providing data is voluntary, but without an e-mail address or phone number I cannot reply to your inquiry. No automated decision-making or profiling with legal effects takes place.",
+          "Providing data is voluntary, but without an e-mail address or phone number we cannot reply to your inquiry. No automated decision-making or profiling with legal effects takes place.",
         ],
       },
     ],
