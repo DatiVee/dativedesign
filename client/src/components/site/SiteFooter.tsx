@@ -95,7 +95,10 @@ export function SiteFooter() {
         </div>
         <div className="dv-footer__legal">
           <div>
-            <span>© 2025–{new Date().getFullYear()} DatiVe Design · {en ? "Professional graphic design services for your business." : "Profesjonalne usługi graficzne dla Twojej firmy."}</span>
+            <span className="dv-footer__copyright">
+              © 2025–{new Date().getFullYear()} DatiVe Design.{" "}
+              <span>{en ? "All rights reserved." : "Wszelkie prawa zastrzeżone."}</span>
+            </span>
             <address>36-100 Świerczów · NIP 8141705913 · REGON 545711992</address>
           </div>
           <Link href={getStaticPath("privacy")}>{en ? "Privacy policy" : "Polityka prywatności"}</Link>

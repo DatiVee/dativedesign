@@ -26,6 +26,8 @@
 .dv-footer__brands svg {color:var(--gold);flex:none}
 .dv-footer__legal {display:flex;align-items:center;gap:24px;padding:28px 0 36px;color:#aaa;font-size:12px}
 .dv-footer__legal>div {margin-right:auto}
+.dv-footer__copyright {color:#ddd;line-height:1.6}
+.dv-footer__copyright span {display:inline-block}
 .dv-footer__legal address {font-style:normal;margin-top:5px}
 .dv-footer__legal :is(button,a) {min-height:44px;white-space:nowrap;color:#ddd}
 @media(max-width:950px){
