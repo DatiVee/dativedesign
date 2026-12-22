@@ -282,8 +282,12 @@
   }
 
   /* ---------- własny kursor ---------- */
-  html.c-has-cursor,
-  html.c-has-cursor * { cursor: none !important; }
+  /* Native dialogs occupy the top layer above the custom cursor. */
+  html.c-has-cursor:not(:has(dialog:modal)),
+  html.c-has-cursor:not(:has(dialog:modal)) * { cursor: none !important; }
+  html.c-has-cursor:has(dialog:modal) .c-cursor { visibility: hidden; }
+  dialog:modal :is(button:enabled, a[href]) { cursor: pointer; }
+  dialog:modal .work-grid button { cursor: zoom-in; }
   html.c-has-cursor :is(input, textarea, select, [contenteditable="true"]) { cursor: text !important; }
 
   .c-cursor { position: fixed; inset: 0; z-index: 130; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
