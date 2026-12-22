@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 
 import { useLocale } from "@/contexts/LocaleContext";
 import data from "@/data/serviceWork.json";
@@ -31,6 +31,13 @@ export function ServiceWork({
   const en = locale === "en";
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
+  useEffect(() => {
+    if (compact || window.location.hash !== "#wybor") return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById("wybor")?.scrollIntoView({ behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [compact, slug]);
   if (!hasWork(slug)) return null;
   const items = entries[slug];
   const slides = items.flatMap(item =>
@@ -129,3 +136,4 @@ export function ServiceWork({
     </section>
   );
 }
+
