@@ -197,15 +197,16 @@ export default function ServiceLanding({ slug }: { slug: string }) {
           </div>
 
           <div className="overflow-hidden rounded-sm border border-gold/15 bg-card">
-            <div className="aspect-[4/3]">
+            <figure className="concept-hero">
               <img
                 src={service.coverImage}
                 alt={service.name}
                 fetchPriority="high"
                 decoding="async"
-                className="h-full w-full object-cover"
+                className="w-full h-auto"
               />
-            </div>
+              <figcaption className="concept-note">{locale === "en" ? "Concept design · AI visualization" : "Projekt koncepcyjny · Wizualizacja AI"}</figcaption>
+            </figure>
           </div>
         </div>
       </section>

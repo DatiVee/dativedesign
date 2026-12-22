@@ -1,3 +1,4 @@
+import { useLocale } from "@/contexts/LocaleContext";
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { flushSync } from "react-dom";
 import {
@@ -84,6 +85,8 @@ function clipFromTile(tile: HTMLElement, panel: HTMLElement) {
 
 export function ServiceBento({ services, projects, labels, getProjectPath, getServicePath, servicePages }: Props) {
   const [active, setActive] = useState<Service | null>(null);
+  const { locale } = useLocale();
+  const caption = locale === "en" ? "Concept design · AI visualization" : "Projekt koncepcyjny · Wizualizacja AI";
   const dialogRef = useRef<HTMLDialogElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const originRef = useRef<HTMLElement | null>(null);
@@ -184,6 +187,7 @@ export function ServiceBento({ services, projects, labels, getProjectPath, getSe
           </div>
           <div className="c-head__side">
             <p className="c-dim">{labels.desc}</p>
+            <small className="concept-note">{locale === "en" ? "Concept designs illustrated with AI" : "Projekty koncepcyjne zilustrowane z pomocą AI"}</small>
           </div>
         </div>
 
@@ -264,7 +268,8 @@ export function ServiceBento({ services, projects, labels, getProjectPath, getSe
             </button>
             <div className="c-sheet-grid">
               <div className="c-sheet-media">
-                <img src={active.coverImage} alt="" />
+                <img src={active.coverImage} alt={active.name} />
+                <small className="concept-note">{caption}</small>
               </div>
               <div className="c-sheet-body">
                 <div className="c-label">
