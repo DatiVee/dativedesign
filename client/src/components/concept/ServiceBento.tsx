@@ -1,3 +1,4 @@
+import { ServiceWork, hasWork } from "@/components/ServiceWork";
 import { useLocale } from "@/contexts/LocaleContext";
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { flushSync } from "react-dom";
@@ -307,7 +308,8 @@ export function ServiceBento({ services, projects, labels, getProjectPath, getSe
                   </div>
                 </div>
 
-                {related.length ? (
+                <ServiceWork slug={active.slug} compact />
+                {!hasWork(active.slug) && related.length ? (
                   <div className="c-sheet-related">
                     <h3 className="c-sheet-h">{labels.related}</h3>
                     <div className="c-sheet-thumbs">

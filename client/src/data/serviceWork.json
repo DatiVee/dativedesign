@@ -1,0 +1,350 @@
+{
+  "projekt-wizytowki": [
+    {
+      "pl": "Usługi motoryzacyjne",
+      "en": "Automotive services",
+      "images": [
+        "/work/7479be2edc87f8.webp"
+      ]
+    },
+    {
+      "pl": "Transport · kontrastowy układ",
+      "en": "Transport",
+      "images": [
+        "/work/afdd32ae8f9adf.webp"
+      ]
+    },
+    {
+      "pl": "Medik-Lux · hierarchia informacji",
+      "en": "Medik-Lux",
+      "images": [
+        "/work/d7b35c6948010c.webp"
+      ]
+    },
+    {
+      "pl": "RemTime · stos kart",
+      "en": "RemTime",
+      "images": [
+        "/work/5bb5f0313b5d86.webp"
+      ]
+    },
+    {
+      "pl": "Moto Capital",
+      "en": "Moto Capital",
+      "images": [
+        "/work/b88966be878e3d.webp"
+      ]
+    },
+    {
+      "pl": "Budeobud",
+      "en": "Budeobud",
+      "images": [
+        "/work/ef511ebf765786.webp"
+      ]
+    },
+    {
+      "pl": "GK Auto Serwis",
+      "en": "GK Auto Serwis",
+      "images": [
+        "/work/1608ebf9ca5a94.webp"
+      ]
+    },
+    {
+      "pl": "Paraloty",
+      "en": "Paraloty",
+      "images": [
+        "/work/8cbfdfdd935697.webp"
+      ]
+    },
+    {
+      "pl": "Elektro Technik",
+      "en": "Elektro Technik",
+      "images": [
+        "/work/b2cb4e97a3897d.webp"
+      ]
+    }
+  ],
+  "projekt-logo": [
+    {
+      "pl": "Julia Kolibska · monogram",
+      "en": "Julia Kolibska",
+      "images": [
+        "/work/f9a2302318a669.webp"
+      ]
+    },
+    {
+      "pl": "Fizjo & Beauty · znak botaniczny",
+      "en": "Fizjo & Beauty",
+      "images": [
+        "/work/dcf395bb1dca46.webp"
+      ]
+    },
+    {
+      "pl": "Bistro Obiadek · ilustracja",
+      "en": "Bistro Obiadek",
+      "images": [
+        "/work/d16fa5aedc346a.webp"
+      ]
+    },
+    {
+      "pl": "Beauty On First",
+      "en": "Beauty On First",
+      "images": [
+        "/work/3904303fe715de.webp"
+      ]
+    },
+    {
+      "pl": "Rituals Origins",
+      "en": "Rituals Origins",
+      "images": [
+        "/work/183ae64324e572.webp"
+      ]
+    },
+    {
+      "pl": "JobMan",
+      "en": "JobMan",
+      "images": [
+        "/work/7a639be18873f2.webp"
+      ]
+    },
+    {
+      "pl": "Pyś-Kan",
+      "en": "Pyś-Kan",
+      "images": [
+        "/work/69d8274f240b85.webp"
+      ]
+    },
+    {
+      "pl": "Monogram JM",
+      "en": "JM",
+      "images": [
+        "/work/ad9af69fe047ed.webp"
+      ]
+    },
+    {
+      "pl": "RemTime",
+      "en": "RemTime",
+      "images": [
+        "/work/f67e4f6099498c.webp"
+      ]
+    }
+  ],
+  "branding": [
+    {
+      "pl": "Fizjo & Beauty · torba i karta",
+      "en": "Fizjo & Beauty",
+      "images": [
+        "/work/f4449be9a2802a.webp",
+        "/work/2d58b9fb4153de.webp"
+      ]
+    },
+    {
+      "pl": "Bistro Obiadek · karta lojalnościowa i znak",
+      "en": "Bistro Obiadek",
+      "images": [
+        "/work/17bfd9d20fb6d3.webp",
+        "/work/d16fa5aedc346a.webp"
+      ]
+    },
+    {
+      "pl": "Budeobud · znak i wizytówka",
+      "en": "Budeobud",
+      "images": [
+        "/work/b91249f09cfdd6.webp",
+        "/work/ef511ebf765786.webp"
+      ]
+    },
+    {
+      "pl": "RemTime · karta i ulotka",
+      "en": "RemTime",
+      "images": [
+        "/work/5bb5f0313b5d86.webp",
+        "/work/b3b1d5ceef819c.webp"
+      ]
+    },
+    {
+      "pl": "JobMan · wizytówka i znak",
+      "en": "JobMan",
+      "images": [
+        "/work/7c08814b4704b2.webp",
+        "/work/7a639be18873f2.webp"
+      ]
+    },
+    {
+      "pl": "GK · karta i ulotka",
+      "en": "GK Auto Serwis",
+      "images": [
+        "/work/1608ebf9ca5a94.webp",
+        "/work/3ef9589c25bf37.webp"
+      ]
+    },
+    {
+      "pl": "Paraloty · karta i znak",
+      "en": "Paraloty",
+      "images": [
+        "/work/8cbfdfdd935697.webp",
+        "/work/397a3d66f8aa4c.webp"
+      ]
+    },
+    {
+      "pl": "Karta stałego klienta",
+      "en": "Loyalty card",
+      "images": [
+        "/work/5d10611f55b25f.webp"
+      ]
+    }
+  ],
+  "projekt-etykiety": [
+    {
+      "pl": "Bukiet · detal na butelce",
+      "en": "Floral wine label",
+      "images": [
+        "/work/8314b92b5696a8.webp"
+      ]
+    },
+    {
+      "pl": "Piwo bezalkoholowe · projekt studencki",
+      "en": "Alcohol-free beer · student project",
+      "images": [
+        "/work/441b1250dc81a6.webp",
+        "/work/c137e50c1dcc47.webp"
+      ]
+    },
+    {
+      "pl": "Draże · ilustracja",
+      "en": "Candy label",
+      "images": [
+        "/work/2341a49ce52cb2.webp"
+      ]
+    }
+  ],
+  "projekt-opakowania": [
+    {
+      "pl": "Wino · drewniana skrzynka",
+      "en": "Wooden wine box",
+      "images": [
+        "/work/500f86f6e882e6.webp"
+      ]
+    },
+    {
+      "pl": "Zdrapki · ilustrowany kartonik",
+      "en": "Scratch card box",
+      "images": [
+        "/work/2d86efa4c7d1ee.webp"
+      ]
+    },
+    {
+      "pl": "Zestaw prezentowy · wnętrze",
+      "en": "Gift set",
+      "images": [
+        "/work/1d76a695417704.webp"
+      ]
+    }
+  ],
+  "projekt-banera": [
+    {
+      "pl": "Szkolenia medyczne",
+      "en": "Medical training",
+      "images": [
+        "/work/7f925df958b5fb.webp"
+      ]
+    },
+    {
+      "pl": "MedTrans i Zicher · podział nośnika",
+      "en": "MedTrans & Zicher",
+      "images": [
+        "/work/6c35041b8901da.webp"
+      ]
+    },
+    {
+      "pl": "Reklama zewnętrzna",
+      "en": "Outdoor advertising",
+      "images": [
+        "/work/660f4ad13469ee.webp"
+      ]
+    },
+    {
+      "pl": "RemTime · baner",
+      "en": "RemTime",
+      "images": [
+        "/work/ce8a7342dacf53.webp"
+      ]
+    },
+    {
+      "pl": "Plakat motoryzacyjny",
+      "en": "Automotive poster",
+      "images": [
+        "/work/656318ee76c4e0.webp"
+      ]
+    },
+    {
+      "pl": "Plakat społeczny",
+      "en": "Animal welfare poster",
+      "images": [
+        "/work/4997cac4ac48f3.webp"
+      ]
+    }
+  ],
+  "projekt-ulotki": [
+    {
+      "pl": "Jubilerstwo · format DL",
+      "en": "Jewellery · DL",
+      "images": [
+        "/work/68d98af0f9b28c.webp"
+      ]
+    },
+    {
+      "pl": "Ulotka składana · trzy panele",
+      "en": "Tri-fold leaflet",
+      "images": [
+        "/work/1090bcf367663d.webp"
+      ]
+    }
+  ],
+  "social-media": [
+    {
+      "pl": "Dzień Ojca",
+      "en": "Father’s Day",
+      "images": [
+        "/work/721cf0fa7d72cf.webp"
+      ]
+    },
+    {
+      "pl": "Wieczór panieński",
+      "en": "Hen party",
+      "images": [
+        "/work/858d8666a25811.webp"
+      ]
+    },
+    {
+      "pl": "Prezent na emeryturę",
+      "en": "Retirement gift",
+      "images": [
+        "/work/29d0820733b97b.webp"
+      ]
+    }
+  ],
+  "projekt-menu": [
+    {
+      "pl": "Winnica Dworska · zdjęcia dań",
+      "en": "Winnica Dworska · food photography",
+      "images": [
+        "/work/f7686a18b6fcbe.webp"
+      ]
+    },
+    {
+      "pl": "Winnica Dworska · układ tekstowy",
+      "en": "Winnica Dworska · price list",
+      "images": [
+        "/work/2e3a78af97f756.webp"
+      ]
+    },
+    {
+      "pl": "Bistro · oferta na wynos",
+      "en": "Bistro · takeaway",
+      "images": [
+        "/work/ad693beaa75157.webp"
+      ]
+    }
+  ]
+}

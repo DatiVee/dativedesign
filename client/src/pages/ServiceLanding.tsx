@@ -1,3 +1,4 @@
+import { ServiceWork, hasWork } from "@/components/ServiceWork";
 import { ArrowDown, ArrowRight, Check } from "lucide-react";
 import { Link } from "wouter";
 import { ContactSection } from "@/components/site/ContactSection";
@@ -38,7 +39,7 @@ export default function ServiceLanding({ slug }: { slug: string }) {
   const service = getServiceBySlugLocalized(locale, slug);
   const stats = getCompanyStats(locale);
   const trust = stats.slice(0, 3);
-  const projects = service ? getRelatedProjectsLocalized(locale, service.portfolioSlugs) : [];
+  const projects = service && !hasWork(slug) ? getRelatedProjectsLocalized(locale, service.portfolioSlugs) : [];
   const faqs = getFaqs(locale)
     .filter((faq) => !isShopOnlyFaq(faq))
     .slice(0, 4);
@@ -241,6 +242,7 @@ export default function ServiceLanding({ slug }: { slug: string }) {
         </div>
       </section>
 
+      <ServiceWork slug={slug} />
       {/* ---------- REALIZACJE ---------- */}
       {projects.length ? (
         <section id="realizacje" className="container scroll-mt-24 py-14 sm:py-20">
