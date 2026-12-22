@@ -14,10 +14,10 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { getBlogPosts, getProjects, getServices } from "@/data/localizedSiteContent";
+import { getBlogPosts, getServices } from "@/data/localizedSiteContent";
 import {
   getBlogPostPath,
-  getPortfolioDetailPath,
+
   getServicePath,
   getStaticPath,
   switchLocalePath,
@@ -25,7 +25,7 @@ import {
 } from "@/lib/localeRoutes";
 import {
   getBlogPostPageMeta,
-  getProjectPageMeta,
+
   getServicePageMeta,
   getStaticPageMeta,
   type PageMeta,
@@ -60,10 +60,6 @@ function collectRoutes(): RouteEntry[] {
       const service = services.find((entry) => entry.slug === slug);
       if (!service) throw new Error(`Brak usługi "${slug}" w danych (${locale}).`);
       routes.push({ ...getServicePageMeta(service, locale), path: getServicePath(locale, slug), locale, priority: 0.9 - localeWeight });
-    }
-
-    for (const project of getProjects(locale)) {
-      routes.push({ ...getProjectPageMeta(project), path: getPortfolioDetailPath(locale, project.slug), locale, priority: 0.6 - localeWeight });
     }
 
     for (const post of getBlogPosts(locale)) {

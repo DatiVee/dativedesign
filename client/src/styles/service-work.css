@@ -112,12 +112,12 @@
   display: none;
 }
 @media (max-width: 850px) {
-  .work-section .work-grid {
+  :is(.work-section, .portfolio-grid) .work-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 540px) {
-  .work-section .work-grid {
+  :is(.work-section, .portfolio-grid) .work-grid {
     grid-template-columns: 1fr;
   }
   .work-zoom img {
@@ -137,3 +137,56 @@
 .work-zoom img {
   max-height: 68dvh;
 }
+.portfolio-grid .work-grid small {
+  display: block;
+  color: #cca54e;
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  margin: 16px 0 5px;
+}
+.portfolio-grid .work-grid button {
+  font-size: clamp(17px, 1.4vw, 23px);
+  line-height: 1.28;
+  letter-spacing: -0.03em;
+}
+.portfolio-grid .work-grid em {
+  font-size: 20px;
+  margin-left: 12px;
+}
+.portfolio-grid .work-grid button:hover img {
+  transform: scale(1.045);
+}
+.portfolio-grid .work-grid img {
+  object-position: center;
+}
+html:has(.portfolio-zoom[open]) {
+  overflow: hidden;
+}
+dialog.portfolio-zoom {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: #090909;
+  padding: 2vh 4vw;
+}
+dialog.portfolio-zoom[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog.portfolio-zoom img {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  object-fit: contain;
+}
+dialog.portfolio-zoom footer {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-grid .work-grid button:hover img {
+    transform: none;
+  }
+}
+

@@ -38,7 +38,7 @@ type Props = {
   open: boolean;
   setOpen: Dispatch<SetStateAction<boolean>>;
   sections: Section[];
-  projects: Project[];
+  projects: Pick<Project,"slug"|"title"|"client"|"category">[];
 };
 
 const EMAIL = "kontakt@dativedesign.com";
@@ -90,7 +90,7 @@ function Item({
 }
 
 export function CommandPalette({ open, setOpen, sections, projects }: Props) {
-  const { locale, switchPath, getStaticPath, getPortfolioDetailPath } = useLocale();
+  const { locale, switchPath, getStaticPath } = useLocale();
   const [, navigate] = useLocation();
   const [search, setSearch] = useState("");
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -222,13 +222,13 @@ export function CommandPalette({ open, setOpen, sections, projects }: Props) {
           <Command.Group heading={t.work}>
             {projects.map((project) => (
               <Item
-                key={project.slug}
-                value={`${project.title}::realizacja`}
+                key={project.slug+project.title}
+                value={`${project.title}::${project.slug}`}
                 icon={Briefcase}
                 label={project.title}
                 hint={project.category}
                 keywords={[project.category, project.client]}
-                onSelect={() => run(() => navigate(getPortfolioDetailPath(project.slug)))}
+                onSelect={() => run(() => navigate(getStaticPath("portfolio")+"?category="+project.slug))}
               />
             ))}
           </Command.Group>

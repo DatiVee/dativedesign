@@ -29,8 +29,7 @@ export function ServiceWork({
 }) {
   const { locale, getServicePath } = useLocale();
   const en = locale === "en";
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [index, setIndex] = useState(0);
+
   useEffect(() => {
     if (compact || window.location.hash !== "#wybor") return;
     const frame = requestAnimationFrame(() => {
@@ -40,12 +39,6 @@ export function ServiceWork({
   }, [compact, slug]);
   if (!hasWork(slug)) return null;
   const items = entries[slug];
-  const slides = items.flatMap(item =>
-    item.images.map(src => ({ src, title: en ? item.en : item.pl }))
-  );
-  const step = (d: number) =>
-    setIndex(i => (i + d + slides.length) % slides.length);
-  const slide = slides[index] ?? slides[0];
   const heading = en ? "Selected work" : "Wybrane prace";
   return (
     <section
@@ -75,22 +68,92 @@ export function ServiceWork({
           </nav>
         </>
       )}
+      <WorkGrid items={items} />
+    </section>
+  );
+}
+
+export const categories = Object.keys(names);
+export function portfolioItems(en: boolean) {
+  const used = new Set(
+    Object.values(entries)
+      .flat()
+      .filter(item => item.images.length === 1)
+      .map(item => item.images[0])
+  );
+  const groups = categories.map(category =>
+    entries[category].map(item => {
+      const cover = item.images.find(src => !used.has(src)) ?? item.images[0];
+      used.add(cover);
+      return {
+        ...item,
+        images: [cover, ...item.images.filter(image => image !== cover)],
+        category,
+        cover,
+      };
+    })
+  );
+  return Array.from(
+    { length: Math.max(...groups.map(g => g.length)) },
+    (_, i) => groups.flatMap(g => g.slice(i, i + 1))
+  )
+    .flat()
+    .map(item => ({ ...item, label: names[item.category][+en] }));
+}
+export function categoryName(key: string, en: boolean) {
+  return names[key][+en];
+}
+type WorkItem = {
+  pl: string;
+  en: string;
+  images: string[];
+  cover?: string;
+  label?: string;
+};
+export function WorkGrid({
+  items,
+  portfolio = false,
+}: {
+  items: WorkItem[];
+  portfolio?: boolean;
+}) {
+  const { locale } = useLocale();
+  const en = locale === "en";
+  const heading = en ? "Selected work" : "Wybrane prace";
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [index, setIndex] = useState(0);
+  const slides = items.flatMap(item =>
+    item.images.map(src => ({ src, title: en ? item.en : item.pl }))
+  );
+  const step = (d: number) =>
+    setIndex(i => (i + d + slides.length) % slides.length);
+  const slide = slides[index] ?? slides[0];
+  return (
+    <>
+      {" "}
       <div className="work-grid">
-        {items.map(item => {
+        {items.map((item, i) => {
           const title = en ? item.en : item.pl;
           return (
             <button
               type="button"
-              key={item.images[0]}
+              key={item.images.join()}
               aria-label={title}
               onClick={() => {
-                setIndex(slides.findIndex(s => s.src === item.images[0]));
+                setIndex(
+                  items.slice(0, i).reduce((n, v) => n + v.images.length, 0)
+                );
                 dialog.current?.showModal();
               }}
             >
               <span>
-                <img loading="lazy" src={item.images[0]} alt={title} />
+                <img
+                  loading="lazy"
+                  src={item.cover ?? item.images[0]}
+                  alt={title}
+                />
               </span>
+              {item.label && <small>{item.label}</small>}
               <em aria-hidden="true">↗</em>
               {title}
             </button>
@@ -98,7 +161,7 @@ export function ServiceWork({
         })}
       </div>
       <dialog
-        className="work-zoom"
+        className={portfolio ? "work-zoom portfolio-zoom" : "work-zoom"}
         ref={dialog}
         aria-label={heading}
         onCancel={e => e.stopPropagation()}
@@ -133,7 +196,6 @@ export function ServiceWork({
           </button>
         </footer>
       </dialog>
-    </section>
+    </>
   );
 }
-

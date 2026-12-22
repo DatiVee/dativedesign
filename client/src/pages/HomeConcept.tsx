@@ -1,3 +1,4 @@
+import {portfolioItems} from "@/components/ServiceWork";
 import {
   useCallback,
   useEffect,
@@ -28,7 +29,6 @@ import {
   getBlogPosts,
   getCompanyStats,
   getFaqs,
-  getHomepageProjectsLocalized,
   getProjects,
   getServices,
   getTestimonials,
@@ -109,7 +109,7 @@ export default function HomeConcept() {
   const [introState, setIntroState] = useState<"pending" | "done">(playIntro ? "pending" : "done");
   const [paletteOpen, setPaletteOpen] = useState(false);
 
-  const homepageProjects = getHomepageProjectsLocalized(locale);
+  const homepageProjects = portfolioItems(locale==="en").filter(item=>["projekt-wizytowki","projekt-logo","projekt-opakowania","social-media"].includes(item.category));
   const allProjects = getProjects(locale);
   const services = getServices(locale);
   const bento = BENTO_SLUGS.map((slug) => services.find((service) => service.slug === slug)).filter(
@@ -417,10 +417,10 @@ export default function HomeConcept() {
             </div>
             <div className="agency-work">
               {homepageProjects.slice(0,4).map(project => (
-                <Link key={project.slug} href={getPortfolioDetailPath(project.slug)}>
-                  <div><img src={project.image} loading="lazy" alt={project.title}/></div>
-                  <small>{project.category}</small>
-                  <h3>{project.title}<ArrowRight aria-hidden="true"/></h3>
+                <Link key={project.category} href={getStaticPath("portfolio")+"?category="+project.category}>
+                  <div><img src={project.cover} loading="lazy" alt={project[locale]}/></div>
+                  <small>{project.label}</small>
+                  <h3>{project[locale]}<ArrowRight aria-hidden="true"/></h3>
                 </Link>
               ))}
             </div>
@@ -541,7 +541,7 @@ export default function HomeConcept() {
         </div>
 
         <ConceptDock sections={sections} labels={t.dock} onOpenPalette={openPalette} />
-        <CommandPalette open={paletteOpen} setOpen={setPaletteOpen} sections={sections} projects={allProjects} />
+        <CommandPalette open={paletteOpen} setOpen={setPaletteOpen} sections={sections} projects={portfolioItems(locale==="en").map(item=>({slug:item.category,title:item[locale],category:item.label,client:item[locale]}))} />
       </div>
     </SiteLayout>
   );

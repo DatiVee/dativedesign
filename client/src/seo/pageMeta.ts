@@ -47,12 +47,12 @@ export const STATIC_PAGE_META: Record<StaticMetaKey, Record<Locale, PageMeta>> =
     pl: {
       title: "Portfolio | DatiVe Design",
       description:
-        "Portfolio DatiVe Design: branding, wizytówki, social media i banery – realizacje z opisem celu i efektu.",
+        "Portfolio DatiVe Design: branding, wizytówki, social media i banery – galeria wybranych prac.",
     },
     en: {
       title: "Portfolio | DatiVe Design",
       description:
-        "DatiVe Design portfolio: branding, business cards, social media and banners – case studies with the goal and the result.",
+        "DatiVe Design portfolio: branding, business cards, social media and banners – selected work.",
     },
   },
   reviews: {

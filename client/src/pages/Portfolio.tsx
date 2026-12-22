@@ -1,66 +1,93 @@
-import { useMemo, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { Link } from "wouter";
-import { ConceptPage, PageCta, PageHero } from "@/components/concept/ConceptPage";
-import { SelectionFrame } from "@/components/concept/SelectionFrame";
+import { useState } from "react";
+import {
+  categories,
+  categoryName,
+  portfolioItems,
+  WorkGrid,
+} from "@/components/ServiceWork";
+import {
+  ConceptPage,
+  PageCta,
+  PageHero,
+} from "@/components/concept/ConceptPage";
+
 import { useLocale } from "@/contexts/LocaleContext";
-import { getProjects } from "@/data/localizedSiteContent";
+
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { getStaticPageMeta } from "@/seo/pageMeta";
 
 export default function Portfolio() {
-  const { locale, getPortfolioDetailPath, getStaticPath } = useLocale();
-  const projects = getProjects(locale);
-  const allLabel = locale === "en" ? "All" : "Wszystkie";
-  const categories = useMemo(
-    () => [allLabel, ...Array.from(new Set(projects.map((project) => project.category)))],
-    [allLabel, projects],
+  const { locale, getStaticPath } = useLocale();
+  const en = locale === "en";
+  const [active, setActive] = useState(() => {
+    const key = new URLSearchParams(location.search).get("category") || "";
+    return categories.includes(key) ? key : "";
+  });
+  const filtered = portfolioItems(en).filter(
+    item => !active || item.category === active
   );
-  const [activeCategory, setActiveCategory] = useState(allLabel);
-
-  const filteredProjects = useMemo(
-    () => (activeCategory === allLabel ? projects : projects.filter((project) => project.category === activeCategory)),
-    [activeCategory, allLabel, projects],
-  );
-
-  const count = filteredProjects.length;
-  const unit = locale === "en"
-    ? (count === 1 ? "project" : "projects")
-    : ({ one: "realizacja", few: "realizacje", many: "realizacji", other: "realizacji" } as Record<string, string>)[new Intl.PluralRules("pl").select(count)];
+  const count = filtered.length;
+  const unit =
+    locale === "en"
+      ? count === 1
+        ? "project"
+        : "projects"
+      : (
+          {
+            one: "realizacja",
+            few: "realizacje",
+            many: "realizacji",
+            other: "realizacji",
+          } as Record<string, string>
+        )[new Intl.PluralRules("pl").select(count)];
 
   const meta = getStaticPageMeta("portfolio", locale);
-  usePageMeta(meta.title, meta.description, { locale, path: getStaticPath("portfolio") });
+  usePageMeta(meta.title, meta.description, {
+    locale,
+    path: getStaticPath("portfolio"),
+  });
 
   const t =
     locale === "en"
       ? {
           title: "Selected",
           accent: "work",
-          lede: "Each case study describes the goal, the result and where the project is used – not just how it looks.",
+          lede: "Explore logos, packaging and campaigns. Select a category or open an image to see the details.",
           filter: "Filter by category",
           open: "View project",
         }
       : {
           title: "Wybrane",
           accent: "realizacje",
-          lede: "Od wizytówek po billboardy. Zobacz, czego potrzebował klient i jak wykorzystał gotowy projekt.",
+          lede: "Od znaku marki po opakowania i kampanie. Wybierz kategorię lub otwórz zdjęcie, żeby zobaczyć detale.",
           filter: "Filtruj według kategorii",
           open: "Zobacz projekt",
         };
 
   return (
     <ConceptPage>
-      <PageHero kicker="Portfolio" title={t.title} accent={t.accent} lede={t.lede}>
+      <PageHero
+        kicker="Portfolio"
+        title={t.title}
+        accent={t.accent}
+        lede={t.lede}
+      >
         <div className="c-filters" role="group" aria-label={t.filter}>
-          {categories.map((category) => (
+          {["", ...categories].map(key => (
             <button
-              key={category}
+              key={key}
               type="button"
               className="c-filter"
-              aria-pressed={category === activeCategory}
-              onClick={() => setActiveCategory(category)}
+              aria-pressed={key === active}
+              onClick={() => {
+                setActive(key);
+                const url = new URL(window.location.href);
+                if (key) url.searchParams.set("category", key);
+                else url.searchParams.delete("category");
+                history.replaceState(history.state, "", url);
+              }}
             >
-              {category}
+              {key ? categoryName(key, en) : en ? "All" : "Wszystkie"}
             </button>
           ))}
           <span className="c-filters__count" aria-live="polite">
@@ -69,44 +96,11 @@ export default function Portfolio() {
         </div>
       </PageHero>
 
-      <section className="c-section c-section--tight">
+      <section className="c-section c-section--tight portfolio-grid">
         <div className="container">
-          <div className="c-pgrid">
-            {filteredProjects.map((project) => (
-              <Link key={project.slug} href={getPortfolioDetailPath(project.slug)} className="c-pcard c-glass c-glow">
-                <div className="c-pcard__media">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    loading="lazy"
-                    onLoad={(event) => {
-                      const image = event.currentTarget;
-                      image
-                        .closest(".c-pcard")
-                        ?.querySelector(".c-select")
-                        ?.setAttribute("data-label", `${image.naturalWidth} × ${image.naturalHeight} px`);
-                    }}
-                  />
-                  <SelectionFrame />
-                </div>
-                <div className="c-pcard__body">
-                  <div className="c-label">
-                    <span className="c-label__n">{project.client}</span>
-                    {project.category}
-                  </div>
-                  <h2 className="c-pcard__title">{project.title}</h2>
-                  <p className="c-pcard__summary">{project.summary}</p>
-                  <span className="c-card__cta">
-                    {t.open}
-                    <ArrowUpRight size={14} />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <WorkGrid key={active} items={filtered} portfolio />
         </div>
       </section>
-
       <PageCta />
     </ConceptPage>
   );

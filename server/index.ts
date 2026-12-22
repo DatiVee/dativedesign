@@ -934,6 +934,14 @@ async function startServer() {
   const staticPath = staticCandidates.find((candidate) => existsSync(candidate)) ?? staticCandidates[0];
 
   // Dawny podgląd konceptu jest teraz stroną główną.
+  for (const [slug, category] of Object.entries({
+    "bean-to-bite": "branding", "chunkserve-post": "social-media",
+    "wul-kam": "projekt-wizytowki", "phoenix-billboard": "projekt-banera",
+  })) {
+    for (const prefix of ["/portfolio", "/en/portfolio"]) {
+      app.get(prefix + "/" + slug, (_req, res) => res.redirect(301, prefix + "?category=" + category));
+    }
+  }
   app.get(["/koncept", "/koncept/"], (_req, res) => res.redirect(301, "/"));
   app.get(["/en/concept", "/en/concept/"], (_req, res) => res.redirect(301, "/en"));
 
