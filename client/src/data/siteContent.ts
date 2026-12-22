@@ -1342,26 +1342,26 @@ export const testimonials: Testimonial[] = [
 export const faqs: FaqItem[] = [
   {
     id: "czas",
-    question: "Ile trwa realizacja projektu",
+    question: "Ile trwa realizacja projektu?",
     answer: "Zależy od zakresu, ale małe projekty zamykają się zwykle w 2-5 dni roboczych, a branding i większe pakiety potrzebują więcej czasu.",
     category: "realizacja",
   },
   {
     id: "poprawki",
-    question: "Ile poprawek zawiera pakiet",
+    question: "Ile poprawek zawiera pakiet?",
     answer: "Każdy pakiet ma określoną liczbę tur poprawek. Dzięki temu proces jest przewidywalny i nie rozciąga się bez końca.",
     category: "realizacja",
   },
   {
     id: "dodatkowe-poprawki",
-    question: "Co jeśli potrzebuję więcej poprawek niż w pakiecie",
+    question: "Co jeśli potrzebuję dodatkowych poprawek?",
     answer: "Da się to rozszerzyć. Najlepiej od razu dobrać pakiet do skali projektu, ale jeśli temat się rozrośnie, dodatkowe zmiany można rozliczyć osobno.",
     category: "realizacja",
   },
   {
     id: "druk-realizacja",
-    question: "Czy zajmujesz się też drukiem, czy tylko projektem",
-    answer: "Podstawą jest projekt graficzny. Jeśli potrzebujesz, pliki przygotowuję pod konkretną drukarnię albo dalszą produkcję, ale sam druk może być rozliczany osobno.",
+    question: "Czy mogę zamówić projekt razem z drukiem?",
+    answer: "Tak. W Studio by DrukBanera możesz zamówić projekt banera razem z drukiem. Jeśli masz już gotowy plik, wybierz DrukBanera. Przy innych projektach przygotujemy pliki według wymagań drukarni. Druk możemy rozliczyć osobno.",
     category: "realizacja",
   },
   {
@@ -1372,7 +1372,7 @@ export const faqs: FaqItem[] = [
   },
   {
     id: "brief-materials",
-    question: "Jakie materiały warto przygotować przed startem projektu",
+    question: "Jakie materiały warto przygotować przed startem projektu?",
     answer: "Najbardziej pomagają: opis firmy, oferta, grupa docelowa, przykłady projektów, które Ci się podobają, oraz informacje, gdzie projekt będzie używany. Im lepszy brief, tym szybszy i celniejszy proces.",
     category: "proces",
   },

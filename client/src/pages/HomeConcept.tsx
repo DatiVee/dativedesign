@@ -506,7 +506,7 @@ export default function HomeConcept() {
           )}
 
           {/* ---------- (06) FAQ + BLOG ---------- */}
-          <section className="c-section">
+          <section className="c-section agency-guide" id="poradnik">
             <div className="container c-faqblog">
               <div className="c-reveal">
                 <Label n="06">{t.faqKicker}</Label>
@@ -528,16 +528,20 @@ export default function HomeConcept() {
               </div>
 
               <div className="c-reveal">
-                <Label>{t.blogKicker}</Label>
+                <Label n="07">{t.blogKicker}</Label>
+                <h2 className="c-h c-h--section mt-5">
+                  {locale === "en" ? "Design tips" : "Porady projektowe"}
+                </h2>
                 <div className="c-posts">
                   {posts.map((post) => (
-                    <Link key={post.slug} href={getBlogPostPath(post.slug)} className="c-post c-glass c-glow">
+                    <Link key={post.slug} href={getBlogPostPath(post.slug)} className="c-post">
                       <div className="c-post__meta">
                         <b>{post.category}</b>
                         <i aria-hidden="true" />
                         <span>{post.readTime}</span>
                       </div>
                       <h3>{post.title}</h3>
+                      <ArrowRight size={19} aria-hidden="true" />
                     </Link>
                   ))}
                 </div>

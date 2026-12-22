@@ -920,3 +920,29 @@ body:has(.agency-work) footer {background:#080808}
 #liczby .c-num__suffix {-webkit-text-fill-color:#100f0a}
 .c-root .c-faqblog h2 .c-accent {font:inherit}
 @media(max-width:800px){body:has(.agency-work) .c-dock {display:none}}
+
+/* Homepage FAQ and editorial links */
+.c-root .agency-guide {padding-block:clamp(54px,6vw,96px)}
+.agency-guide .c-faqblog {gap:clamp(40px,6vw,96px)}
+.c-root .agency-guide .c-faqblog h2 {font-size:clamp(30px,3.2vw,50px);letter-spacing:-.05em;line-height:1.13;margin:14px 0 0}
+.agency-guide .c-faqblog h2 .c-accent {color:inherit;letter-spacing:inherit}
+.agency-guide .c-faqblog>.c-reveal {display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.agency-guide :is(.c-faq,.c-posts) {width:100%;margin:26px 0;gap:0}
+.agency-guide .c-faq summary {font-weight:600;line-height:1.45;align-items:center;gap:14px;padding-block:18px}
+.agency-guide .c-faq summary::after {margin:0}
+.agency-guide .c-faq details[open] summary {color:var(--gold)}
+.agency-guide .c-faq details>p {color:#ccc}
+.agency-guide .c-posts {border-top:1px solid var(--c-line)}
+.c-root .agency-guide .c-post {min-height:0;align-content:center;position:relative;padding:16px 34px 16px 0;gap:7px;border-color:var(--c-line)}
+.agency-guide .c-post__meta {gap:10px;align-items:center;letter-spacing:.13em;color:#bbb}
+.agency-guide .c-post__meta i {flex:none;width:16px;background:#ffffff45}
+.agency-guide .c-post h3 {font-size:clamp(16px,1.22vw,19px);letter-spacing:-.02em;line-height:1.32;font-weight:650}
+.agency-guide .c-post>svg {position:absolute;right:3px;top:calc(50% - 9px);transform:rotate(-45deg);color:var(--gold)}
+.agency-guide .c-link {margin-top:auto}
+@media(min-width:1024px){
+ .agency-guide .c-faqblog {align-items:stretch;grid-template-columns:1.12fr 1fr}
+ .agency-guide .c-posts {flex:1;grid-template-rows:repeat(3,1fr)}
+}
+@media(max-width:1023px){.agency-guide .c-faqblog {grid-template-columns:1fr}}
+.agency-guide {scroll-margin-top:78px}
+@media(min-width:1024px){.agency-guide:has(details[open]) .c-posts {flex:none;grid-auto-rows:auto}.agency-guide:has(details[open]) .c-faqblog>div:last-child {align-self:start}}

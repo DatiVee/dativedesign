@@ -1332,30 +1332,30 @@ export const testimonialsEn: Testimonial[] = [
 export const faqsEn: FaqItem[] = [
   {
     id: "czas",
-    question: "How long does a project usually take",
+    question: "How long does a project usually take?",
     answer:
       "It depends on the scope, but smaller jobs usually take 2-5 business days, while branding and larger packages need more time.",
     category: "delivery",
   },
   {
     id: "poprawki",
-    question: "How many revisions are included",
+    question: "How many revisions are included?",
     answer:
       "Each package includes a defined number of revision rounds. That keeps the process predictable and prevents endless stretching.",
     category: "delivery",
   },
   {
     id: "dodatkowe-poprawki",
-    question: "What if I need more revisions than the package includes",
+    question: "What if I need more revisions than the package includes?",
     answer:
       "That can be extended. The cleanest route is choosing the right package upfront, but if the project grows, extra revision work can be added separately.",
     category: "delivery",
   },
   {
     id: "druk-realizacja",
-    question: "Do you also handle print, or only the design itself",
+    question: "Do you also handle print, or only the design itself?",
     answer:
-      "The core service is graphic design. If needed, files are prepared for a specific printer or production workflow, but the print run itself can be handled separately.",
+      "Studio by DrukBanera offers banner design and printing together. If you have a print-ready file, choose DrukBanera. For other projects, we can prepare files to your printer’s specifications. Printing may be billed separately.",
     category: "delivery",
   },
   {
@@ -1367,7 +1367,7 @@ export const faqsEn: FaqItem[] = [
   },
   {
     id: "brief-materials",
-    question: "What materials are worth preparing before the project starts",
+    question: "What materials are worth preparing before the project starts?",
     answer:
       "The most useful things are a short company description, your offer, target audience, reference designs you like and information about where the design will be used. Better input means a faster and more accurate process.",
     category: "process",
